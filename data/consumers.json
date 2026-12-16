@@ -1,0 +1,108 @@
+[
+  {
+    "consumer_id": "mobile",
+    "consumer_name": "Mobile App (iOS / Android)",
+    "tier": "critical",
+    "owner": "Mobile Core",
+    "subscriptions": [
+      {
+        "endpoint": "GET /users/{id}",
+        "required_fields": [
+          "id",
+          "name",
+          "email"
+        ]
+      },
+      {
+        "endpoint": "POST /checkout",
+        "required_fields": [
+          "payment_intent_id",
+          "amount",
+          "status"
+        ]
+      },
+      {
+        "endpoint": "DELETE /orders/{id}",
+        "required_fields": [
+          "cancelled"
+        ]
+      }
+    ],
+    "depends_on": []
+  },
+  {
+    "consumer_id": "web",
+    "consumer_name": "Web Customer Portal",
+    "tier": "critical",
+    "owner": "Frontend Platform",
+    "subscriptions": [
+      {
+        "endpoint": "GET /users/{id}",
+        "required_fields": [
+          "id",
+          "name"
+        ]
+      },
+      {
+        "endpoint": "POST /checkout",
+        "required_fields": [
+          "payment_intent_id",
+          "status"
+        ]
+      },
+      {
+        "endpoint": "GET /orders/{id}",
+        "required_fields": [
+          "order_id",
+          "status"
+        ]
+      }
+    ],
+    "depends_on": []
+  },
+  {
+    "consumer_id": "partner-webhook",
+    "consumer_name": "Partner Webhook Dispatcher",
+    "tier": "standard",
+    "owner": "Integrations",
+    "subscriptions": [
+      {
+        "endpoint": "POST /checkout",
+        "required_fields": [
+          "receipt_url",
+          "amount"
+        ]
+      },
+      {
+        "endpoint": "GET /orders/{id}",
+        "required_fields": [
+          "order_id",
+          "tracking_code"
+        ]
+      }
+    ],
+    "depends_on": []
+  },
+  {
+    "consumer_id": "reporting",
+    "consumer_name": "Analytics & Reporting Warehouse",
+    "tier": "standard",
+    "owner": "Data Engineering",
+    "subscriptions": [],
+    "depends_on": [
+      "mobile",
+      "partner-webhook"
+    ]
+  },
+  {
+    "consumer_id": "billing-sync",
+    "consumer_name": "Billing Reconciliation Worker",
+    "tier": "critical",
+    "owner": "FinOps",
+    "subscriptions": [],
+    "depends_on": [
+      "reporting",
+      "web"
+    ]
+  }
+]

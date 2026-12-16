@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Animated System Architecture and BFS Pipeline">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1120" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070d1d"/>
+      <stop offset="100%" stop-color="#0c1730"/>
+    </linearGradient>
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="340" rx="18" fill="url(#archBg)" stroke="#1e293b"/>
+
+  <text x="36" y="38" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.8">
+    END-TO-END DETERMINISTIC ARCHITECTURE PIPELINE
+  </text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="2">
+    <path id="e1" d="M 230 148 L 288 148" stroke="#0ea5e9" stroke-opacity="0.5"/>
+    <path id="e2" d="M 488 148 L 546 148" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <path id="e3" d="M 746 148 L 804 148" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <path id="e4" d="M 924 208 L 924 252 L 646 252 L 646 232" stroke="#10b981" stroke-dasharray="6 4" stroke-opacity="0.65"/>
+  </g>
+
+  <!-- Animated Signal Dots -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#dotGlow)">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 230 148 L 288 148"/>
+  </circle>
+  <circle r="4.5" fill="#fbbf24" filter="url(#dotGlow)">
+    <animateMotion dur="2s" begin="0.45s" repeatCount="indefinite" path="M 488 148 L 546 148"/>
+  </circle>
+  <circle r="4.5" fill="#fb7185" filter="url(#dotGlow)">
+    <animateMotion dur="2s" begin="0.9s" repeatCount="indefinite" path="M 746 148 L 804 148"/>
+  </circle>
+  <circle r="4" fill="#34d399" filter="url(#dotGlow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 924 208 L 924 252 L 646 252 L 646 232"/>
+  </circle>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 86)">
+    <rect width="194" height="124" rx="14" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.6"/>
+    <text x="16" y="26" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">01 · OPENAPI DIFF</text>
+    <text x="16" y="52" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">openapi_diff.py</text>
+    <text x="16" y="75" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">JSON &amp; YAML 3.0 / 3.1</text>
+    <text x="16" y="94" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Resolves $ref &amp; allOf</text>
+    <text x="16" y="112" fill="#67e8f9" font-family="ui-monospace, Menlo, monospace" font-size="10.5">2 MB size guard</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(288, 86)">
+    <rect width="200" height="124" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="16" y="26" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">02 · DEQUE BFS GRAPH</text>
+    <text x="16" y="52" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">registry.py</text>
+    <text x="16" y="75" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Direct subscriber match</text>
+    <text x="16" y="94" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Multi-hop BFS + cycles</text>
+    <text x="16" y="112" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="10.5">data/consumers.json</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(546, 86)">
+    <rect width="200" height="142" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="1.6"/>
+    <text x="16" y="26" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">03 · RISK &amp; GATES</text>
+    <text x="16" y="52" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">risk.py + api.py</text>
+    <text x="16" y="75" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Base 0 / 30 / 60</text>
+    <text x="16" y="94" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Direct +25 · Down +5</text>
+    <text x="16" y="112" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Safe 0 · Rev 1–69 · Blk 70+</text>
+    <text x="16" y="130" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="10.5">What-If backend rerun</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(804, 86)">
+    <rect width="280" height="122" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
+    <text x="16" y="26" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">04 · AUDIT, BOT &amp; EXPORTS</text>
+    <text x="16" y="52" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">explanation + history + UI</text>
+    <text x="16" y="75" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Immutable snapshots (max 25)</text>
+    <text x="16" y="94" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">ImpactBot &amp; optional AI orderer</text>
+    <text x="16" y="112" fill="#6ee7b7" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Export .HTML · .MD · .JSON</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="36" y="302" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+    What-If Simulator recomputes Step 01 → Step 03 server-side on POST /api/what-if-specs · OpenAI never alters risk math
+  </text>
+</svg>

@@ -1,0 +1,1002 @@
+{
+  "demos": {
+    "remove-email": {
+      "input": {
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "endpoint": "GET /users/{id}",
+            "kind": "response_property_removed",
+            "field": "email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "impacts": [
+              {
+                "consumer_id": "mobile",
+                "consumer_name": "Mobile App",
+                "status": "confirmed_direct"
+              },
+              {
+                "consumer_id": "web",
+                "consumer_name": "Web Dashboard",
+                "status": "no_confirmed_impact"
+              }
+            ]
+          }
+        ]
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 55,
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "base_points": 30,
+            "confirmed_direct_ids": [
+              "mobile"
+            ],
+            "additional_downstream_ids": [],
+            "direct_points": 25,
+            "downstream_points": 0,
+            "uncapped_score": 55,
+            "score": 55
+          }
+        ]
+      },
+      "explanations": [
+        {
+          "change_id": "demo-remove-email",
+          "source": "template",
+          "fallback_reason": "model_not_configured",
+          "scope": "Assessment covers registered consumers only.",
+          "statements": [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        }
+      ]
+    },
+    "add-nickname": {
+      "input": {
+        "changes": [
+          {
+            "change_id": "demo-add-nickname",
+            "endpoint": "GET /users/{id}",
+            "kind": "response_property_added",
+            "field": "nickname",
+            "rule_id": "RESP-PROP-ADD-001",
+            "classification": "non_breaking",
+            "impacts": [
+              {
+                "consumer_id": "mobile",
+                "consumer_name": "Mobile App",
+                "status": "no_confirmed_impact"
+              },
+              {
+                "consumer_id": "web",
+                "consumer_name": "Web Dashboard",
+                "status": "no_confirmed_impact"
+              }
+            ]
+          }
+        ]
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 0,
+        "changes": [
+          {
+            "change_id": "demo-add-nickname",
+            "rule_id": "RESP-PROP-ADD-001",
+            "classification": "non_breaking",
+            "base_points": 0,
+            "confirmed_direct_ids": [],
+            "additional_downstream_ids": [],
+            "direct_points": 0,
+            "downstream_points": 0,
+            "uncapped_score": 0,
+            "score": 0
+          }
+        ]
+      },
+      "explanations": [
+        {
+          "change_id": "demo-add-nickname",
+          "source": "template",
+          "fallback_reason": "model_not_configured",
+          "scope": "Assessment covers registered consumers only.",
+          "statements": [
+            {
+              "evidence_id": "demo-add-nickname:change",
+              "text": "GET /users/{id} (nickname) has a response property added change. Rule RESP-PROP-ADD-001 classifies it as Non-breaking."
+            },
+            {
+              "evidence_id": "demo-add-nickname:risk",
+              "text": "Risk is 0/100. The breakdown is 0 base, 0 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-add-nickname:impact:1",
+              "text": "Mobile App has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-add-nickname:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            }
+          ]
+        }
+      ]
+    },
+    "downstream": {
+      "input": {
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "endpoint": "GET /users/{id}",
+            "kind": "response_property_removed",
+            "field": "email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "impacts": [
+              {
+                "consumer_id": "mobile",
+                "consumer_name": "Mobile App",
+                "status": "confirmed_direct"
+              },
+              {
+                "consumer_id": "web",
+                "consumer_name": "Web Dashboard",
+                "status": "no_confirmed_impact"
+              },
+              {
+                "consumer_id": "reporting",
+                "consumer_name": "Reporting Service",
+                "status": "potential_downstream"
+              }
+            ]
+          }
+        ]
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 60,
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "base_points": 30,
+            "confirmed_direct_ids": [
+              "mobile"
+            ],
+            "additional_downstream_ids": [
+              "reporting"
+            ],
+            "direct_points": 25,
+            "downstream_points": 5,
+            "uncapped_score": 60,
+            "score": 60
+          }
+        ]
+      },
+      "explanations": [
+        {
+          "change_id": "demo-remove-email",
+          "source": "template",
+          "fallback_reason": "model_not_configured",
+          "scope": "Assessment covers registered consumers only.",
+          "statements": [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 60/100. The breakdown is 30 base, 25 direct, and 5 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:3",
+              "text": "Reporting Service has potential downstream impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        }
+      ]
+    },
+    "remove-operation": {
+      "input": {
+        "changes": [
+          {
+            "change_id": "demo-remove-operation",
+            "endpoint": "GET /users/{id}",
+            "kind": "operation_removed",
+            "field": null,
+            "rule_id": "DEMO-OP-REMOVE-001",
+            "classification": "breaking",
+            "impacts": [
+              {
+                "consumer_id": "mobile",
+                "consumer_name": "Mobile App",
+                "status": "confirmed_direct"
+              },
+              {
+                "consumer_id": "web",
+                "consumer_name": "Web Dashboard",
+                "status": "confirmed_direct"
+              }
+            ]
+          }
+        ]
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 100,
+        "changes": [
+          {
+            "change_id": "demo-remove-operation",
+            "rule_id": "DEMO-OP-REMOVE-001",
+            "classification": "breaking",
+            "base_points": 60,
+            "confirmed_direct_ids": [
+              "mobile",
+              "web"
+            ],
+            "additional_downstream_ids": [],
+            "direct_points": 40,
+            "downstream_points": 0,
+            "uncapped_score": 100,
+            "score": 100
+          }
+        ]
+      },
+      "explanations": [
+        {
+          "change_id": "demo-remove-operation",
+          "source": "template",
+          "fallback_reason": "model_not_configured",
+          "scope": "Assessment covers registered consumers only.",
+          "statements": [
+            {
+              "evidence_id": "demo-remove-operation:change",
+              "text": "GET /users/{id} has an operation removed change. Rule DEMO-OP-REMOVE-001 classifies it as Breaking."
+            },
+            {
+              "evidence_id": "demo-remove-operation:risk",
+              "text": "Risk is 100/100. The breakdown is 60 base, 40 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-operation:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-operation:impact:2",
+              "text": "Web Dashboard has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-operation:mitigation",
+              "text": "Consider retaining GET /users/{id} or migrating the consumers with confirmed conflicts before removing the operation."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "what_if": {
+    "baseline": {
+      "input": {
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "endpoint": "GET /users/{id}",
+            "kind": "response_property_removed",
+            "field": "email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "impacts": [
+              {
+                "consumer_id": "mobile",
+                "consumer_name": "Mobile App",
+                "status": "confirmed_direct"
+              },
+              {
+                "consumer_id": "web",
+                "consumer_name": "Web Dashboard",
+                "status": "no_confirmed_impact"
+              }
+            ]
+          }
+        ]
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 55,
+        "changes": [
+          {
+            "change_id": "demo-remove-email",
+            "rule_id": "RESP-PROP-REMOVE-001",
+            "classification": "potentially_breaking",
+            "base_points": 30,
+            "confirmed_direct_ids": [
+              "mobile"
+            ],
+            "additional_downstream_ids": [],
+            "direct_points": 25,
+            "downstream_points": 0,
+            "uncapped_score": 55,
+            "score": 55
+          }
+        ]
+      },
+      "explanations": [
+        {
+          "change_id": "demo-remove-email",
+          "source": "template",
+          "fallback_reason": "model_not_configured",
+          "scope": "Assessment covers registered consumers only.",
+          "statements": [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        }
+      ]
+    },
+    "scenario": {
+      "input": {
+        "changes": []
+      },
+      "risk": {
+        "model_version": "prototype-v1",
+        "scope": "Assessment covers registered consumers only.",
+        "aggregation": "maximum change score, or zero for an empty release",
+        "weights": {
+          "non_breaking": 0,
+          "potentially_breaking": 30,
+          "breaking": 60,
+          "confirmed_direct_each": 25,
+          "confirmed_direct_cap": 40,
+          "potential_downstream_each": 5,
+          "potential_downstream_cap": 15,
+          "change_cap": 100
+        },
+        "release_score": 0,
+        "changes": []
+      },
+      "explanations": []
+    },
+    "score_delta": -55
+  },
+  "evaluation": {
+    "passed": 38,
+    "total": 38,
+    "classification": {
+      "scope": "Synthetic labeled fixtures for supported OpenAPI semantic-diff rules; this measures the rule engine against authored expected outcomes, not generalization to production APIs.",
+      "dataset_version": "1.0",
+      "total_cases": 24,
+      "measured_changes": 24,
+      "accuracy": 1.0,
+      "confusion_matrix_rows_expected_columns_actual": {
+        "non_breaking": {
+          "non_breaking": 7,
+          "potentially_breaking": 0,
+          "breaking": 0,
+          "unclassified": 0
+        },
+        "potentially_breaking": {
+          "non_breaking": 0,
+          "potentially_breaking": 5,
+          "breaking": 0,
+          "unclassified": 0
+        },
+        "breaking": {
+          "non_breaking": 0,
+          "potentially_breaking": 0,
+          "breaking": 12,
+          "unclassified": 0
+        }
+      },
+      "per_class": {
+        "non_breaking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "potentially_breaking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "breaking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macro_average": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "ai": "Model responses simulated. No live model contacted.",
+    "cases": [
+      {
+        "case_id": "TC-RESP-REMOVE-01",
+        "expected": {
+          "classification": "potentially_breaking",
+          "rule": "RESP-PROP-REMOVE-001",
+          "release_score": 55,
+          "impacts": {
+            "mobile": "confirmed_direct",
+            "web": "no_confirmed_impact"
+          }
+        },
+        "actual": {
+          "classification": "potentially_breaking",
+          "rule": "RESP-PROP-REMOVE-001",
+          "release_score": 55,
+          "impacts": {
+            "mobile": "confirmed_direct",
+            "web": "no_confirmed_impact"
+          }
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-RESP-ADD-01",
+        "expected": {
+          "classification": "non_breaking",
+          "rule": "RESP-PROP-ADD-001",
+          "release_score": 0,
+          "impacts": {
+            "mobile": "no_confirmed_impact",
+            "web": "no_confirmed_impact"
+          }
+        },
+        "actual": {
+          "classification": "non_breaking",
+          "rule": "RESP-PROP-ADD-001",
+          "release_score": 0,
+          "impacts": {
+            "mobile": "no_confirmed_impact",
+            "web": "no_confirmed_impact"
+          }
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-DEMO-OP-01",
+        "expected": {
+          "classification": "breaking",
+          "rule": "DEMO-OP-REMOVE-001",
+          "release_score": 100,
+          "impacts": {
+            "mobile": "confirmed_direct",
+            "web": "confirmed_direct"
+          }
+        },
+        "actual": {
+          "classification": "breaking",
+          "rule": "DEMO-OP-REMOVE-001",
+          "release_score": 100,
+          "impacts": {
+            "mobile": "confirmed_direct",
+            "web": "confirmed_direct"
+          }
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-RISK-01",
+        "expected": {
+          "score": 85,
+          "classification": "breaking"
+        },
+        "actual": {
+          "score": 85,
+          "classification": "breaking"
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-RISK-02",
+        "expected": {
+          "score": 60,
+          "reporting": "potential_downstream"
+        },
+        "actual": {
+          "score": 60,
+          "reporting": "potential_downstream"
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-RISK-03",
+        "expected": {
+          "score": 60,
+          "downstream": [
+            "reporting"
+          ]
+        },
+        "actual": {
+          "score": 60,
+          "downstream": [
+            "reporting"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "case_id": "TC-RISK-04",
+        "expected": [
+          60,
+          40,
+          15,
+          115,
+          100,
+          100
+        ],
+        "actual": [
+          60,
+          40,
+          15,
+          115,
+          100,
+          100
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "TC-AI-01",
+        "expected": [
+          "ai_ordered",
+          [
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            }
+          ]
+        ],
+        "actual": [
+          "ai_ordered",
+          [
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            }
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "TC-AI-02",
+        "expected": [
+          "invalid_evidence_order",
+          [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        ],
+        "actual": [
+          "invalid_evidence_order",
+          [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "TC-AI-03",
+        "expected": [
+          "model_unavailable_or_malformed",
+          [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        ],
+        "actual": [
+          "model_unavailable_or_malformed",
+          [
+            {
+              "evidence_id": "demo-remove-email:change",
+              "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+            },
+            {
+              "evidence_id": "demo-remove-email:risk",
+              "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:1",
+              "text": "Mobile App has a confirmed direct conflict for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:impact:2",
+              "text": "Web Dashboard has no confirmed impact for this change."
+            },
+            {
+              "evidence_id": "demo-remove-email:mitigation",
+              "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+            }
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "TC-SIM-01",
+        "expected": [
+          55,
+          0,
+          -55,
+          false,
+          true,
+          []
+        ],
+        "actual": [
+          55,
+          0,
+          -55,
+          false,
+          true,
+          []
+        ],
+        "passed": true
+      },
+      {
+        "case_id": "TC-API-01",
+        "expected": -55,
+        "actual": -55,
+        "passed": true
+      },
+      {
+        "case_id": "TC-API-02",
+        "expected": 422,
+        "actual": 422,
+        "passed": true
+      },
+      {
+        "case_id": "TC-RISK-05",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-001",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-002",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-003",
+        "expected": "potentially_breaking",
+        "actual": "potentially_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-004",
+        "expected": "potentially_breaking",
+        "actual": "potentially_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-005",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-006",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-007",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-008",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-009",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-010",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-REQ-011",
+        "expected": "potentially_breaking",
+        "actual": "potentially_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-001",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-002",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-003",
+        "expected": "potentially_breaking",
+        "actual": "potentially_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-004",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-005",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-006",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-007",
+        "expected": "potentially_breaking",
+        "actual": "potentially_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-RES-008",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-OP-001",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-OP-002",
+        "expected": "breaking",
+        "actual": "breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-OP-003",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-OP-004",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      },
+      {
+        "case_id": "TC-CLS-OP-005",
+        "expected": "non_breaking",
+        "actual": "non_breaking",
+        "passed": true
+      }
+    ]
+  }
+}

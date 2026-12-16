@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Change Impact Simulator · Demo output</title>
+<style>
+body{margin:0;background:#101419;color:#eef3f7;font:1rem/1.55 system-ui}
+main{max-width:960px;margin:auto;padding:2rem 1rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;letter-spacing:-.045em;margin:.3em 0}
+h2{font-size:1.2rem;margin:0}
+p{margin:.45em 0;color:#c5d1db}
+.eyebrow,code{color:#a9c7ff;font-family:monospace;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+section{border:1px solid #36424e;background:#191f27;border-radius:12px;padding:16px}
+main>section,.grid{margin-top:14px}
+.score{font-size:2rem;font-weight:700;color:#88f4c5}
+small{font-size:1rem}
+summary{cursor:pointer;margin-top:9px}
+li{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin-top:8px;text-align:left}
+th,td{padding:5px 0;border-bottom:1px solid #36424e}
+</style>
+<main>
+<div class="eyebrow">CAP679 · API CHANGE IMPACT SIMULATOR</div>
+<h1>Module output</h1>
+<p>FastAPI demo results for registered consumers. Explanations shown here use the local template.</p>
+<div class="grid"><section><h2>Remove email</h2><p class="score">55<small>/100</small></p><p>Potentially breaking · RESP-PROP-REMOVE-001</p><details><summary>Explanation and evidence</summary><ul><li>GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking.<br><code>demo-remove-email:change</code></li><li>Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100.<br><code>demo-remove-email:risk</code></li><li>Mobile App has a confirmed direct conflict for this change.<br><code>demo-remove-email:impact:1</code></li><li>Web Dashboard has no confirmed impact for this change.<br><code>demo-remove-email:impact:2</code></li><li>Consider retaining email or updating the consumers with confirmed conflicts before release.<br><code>demo-remove-email:mitigation</code></li></ul></details></section><section><h2>Add optional nickname</h2><p class="score">0<small>/100</small></p><p>Non breaking · RESP-PROP-ADD-001</p><details><summary>Explanation and evidence</summary><ul><li>GET /users/{id} (nickname) has a response property added change. Rule RESP-PROP-ADD-001 classifies it as Non-breaking.<br><code>demo-add-nickname:change</code></li><li>Risk is 0/100. The breakdown is 0 base, 0 direct, and 0 downstream points, capped at 100.<br><code>demo-add-nickname:risk</code></li><li>Mobile App has no confirmed impact for this change.<br><code>demo-add-nickname:impact:1</code></li><li>Web Dashboard has no confirmed impact for this change.<br><code>demo-add-nickname:impact:2</code></li></ul></details></section><section><h2>Remove email with a downstream dependency</h2><p class="score">60<small>/100</small></p><p>Potentially breaking · RESP-PROP-REMOVE-001</p><details><summary>Explanation and evidence</summary><ul><li>GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking.<br><code>demo-remove-email:change</code></li><li>Risk is 60/100. The breakdown is 30 base, 25 direct, and 5 downstream points, capped at 100.<br><code>demo-remove-email:risk</code></li><li>Mobile App has a confirmed direct conflict for this change.<br><code>demo-remove-email:impact:1</code></li><li>Web Dashboard has no confirmed impact for this change.<br><code>demo-remove-email:impact:2</code></li><li>Reporting Service has potential downstream impact for this change.<br><code>demo-remove-email:impact:3</code></li><li>Consider retaining email or updating the consumers with confirmed conflicts before release.<br><code>demo-remove-email:mitigation</code></li></ul></details></section><section><h2>Remove the API operation</h2><p class="score">100<small>/100</small></p><p>Breaking · DEMO-OP-REMOVE-001</p><details><summary>Explanation and evidence</summary><ul><li>GET /users/{id} has an operation removed change. Rule DEMO-OP-REMOVE-001 classifies it as Breaking.<br><code>demo-remove-operation:change</code></li><li>Risk is 100/100. The breakdown is 60 base, 40 direct, and 0 downstream points, capped at 100.<br><code>demo-remove-operation:risk</code></li><li>Mobile App has a confirmed direct conflict for this change.<br><code>demo-remove-operation:impact:1</code></li><li>Web Dashboard has a confirmed direct conflict for this change.<br><code>demo-remove-operation:impact:2</code></li><li>Consider retaining GET /users/{id} or migrating the consumers with confirmed conflicts before removing the operation.<br><code>demo-remove-operation:mitigation</code></li></ul></details></section></div>
+<section><h2>What-if simulation</h2>
+<p>Restoring email in a temporary copy reduced risk from 55 to 0.
+The original specification was preserved in the evaluation.</p></section>
+<section><h2>Evaluation</h2>
+<p><strong>38 of 38 checks passed.</strong>
+Classification matched 100% of the 24
+synthetic labeled OpenAPI cases. These authored fixtures measure rule conformance, not generalization to production APIs. AI responses were simulated in the tests.</p>
+<details><summary>Test results</summary><table>
+<thead><tr><th scope="col">Test case</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><td>TC-RESP-REMOVE-01</td><td>Pass</td></tr><tr><td>TC-RESP-ADD-01</td><td>Pass</td></tr><tr><td>TC-DEMO-OP-01</td><td>Pass</td></tr><tr><td>TC-RISK-01</td><td>Pass</td></tr><tr><td>TC-RISK-02</td><td>Pass</td></tr><tr><td>TC-RISK-03</td><td>Pass</td></tr><tr><td>TC-RISK-04</td><td>Pass</td></tr><tr><td>TC-AI-01</td><td>Pass</td></tr><tr><td>TC-AI-02</td><td>Pass</td></tr><tr><td>TC-AI-03</td><td>Pass</td></tr><tr><td>TC-SIM-01</td><td>Pass</td></tr><tr><td>TC-API-01</td><td>Pass</td></tr><tr><td>TC-API-02</td><td>Pass</td></tr><tr><td>TC-RISK-05</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-001</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-002</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-003</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-004</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-005</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-006</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-007</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-008</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-009</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-010</td><td>Pass</td></tr><tr><td>TC-CLS-REQ-011</td><td>Pass</td></tr><tr><td>TC-CLS-RES-001</td><td>Pass</td></tr><tr><td>TC-CLS-RES-002</td><td>Pass</td></tr><tr><td>TC-CLS-RES-003</td><td>Pass</td></tr><tr><td>TC-CLS-RES-004</td><td>Pass</td></tr><tr><td>TC-CLS-RES-005</td><td>Pass</td></tr><tr><td>TC-CLS-RES-006</td><td>Pass</td></tr><tr><td>TC-CLS-RES-007</td><td>Pass</td></tr><tr><td>TC-CLS-RES-008</td><td>Pass</td></tr><tr><td>TC-CLS-OP-001</td><td>Pass</td></tr><tr><td>TC-CLS-OP-002</td><td>Pass</td></tr><tr><td>TC-CLS-OP-003</td><td>Pass</td></tr><tr><td>TC-CLS-OP-004</td><td>Pass</td></tr><tr><td>TC-CLS-OP-005</td><td>Pass</td></tr></tbody></table></details></section>
+</main>
+</html>

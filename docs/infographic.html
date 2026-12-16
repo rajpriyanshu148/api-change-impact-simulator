@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Change Impact Simulator — Interactive Infographic</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050a18;
+      --panel: #0b1326;
+      --elev: #111c36;
+      --border: #24324e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(244, 63, 94, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 1.5rem; }
+    .panel {
+      background: rgba(11, 19, 38, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.25rem 0.75rem; border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.1);
+      color: #67e8f9; font-size: 0.75rem; font-weight: 600;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--emerald);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    h1 { margin: 0.6rem 0 0.4rem; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.15; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+    p.lead { color: var(--muted); max-width: 78ch; margin: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    button {
+      font-family: inherit; font-size: 0.85rem; font-weight: 600;
+      padding: 0.55rem 0.95rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    button.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.22));
+      border-color: var(--cyan); color: #67e8f9;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .stat {
+      background: var(--elev); border: 1px solid var(--border); border-radius: 14px; padding: 1rem;
+    }
+    .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .stat-value { font-size: 1.6rem; font-weight: 800; margin-top: 0.2rem; }
+    .gate-pill {
+      display: inline-block; padding: 0.28rem 0.8rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; border: 1px solid;
+    }
+    .gate-safe { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .gate-review { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .gate-block { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .bar-track {
+      height: 16px; background: #1e293b; border-radius: 999px; overflow: hidden;
+      display: flex; border: 1px solid var(--border); margin: 0.8rem 0;
+    }
+    .bar-seg { height: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .slider-group { display: grid; gap: 0.85rem; }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.86rem; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .bfs-node {
+      transition: all 0.3s ease;
+    }
+    .note {
+      font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border);
+      padding-top: 0.85rem; margin-top: 1rem;
+    }
+    a { color: #67e8f9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="panel">
+      <span class="tag mono"><span class="pulse-dot"></span> INTERACTIVE ARCHITECTURE INFOGRAPHIC</span>
+      <h1>API Change Impact Simulator</h1>
+      <p class="lead">
+        Explore how OpenAPI 3.0 / 3.1 contract deltas, <code class="mono">collections.deque</code> BFS dependency traversal,
+        deterministic risk scoring (0–100), and What-If rollbacks work together in the FastAPI + React system.
+      </p>
+      <div class="btn-row">
+        <button class="active" data-scenario="users" onclick="selectScenario('users')">Users &amp; Profile API (65 · Review Required)</button>
+        <button data-scenario="payments" onclick="selectScenario('payments')">Payments &amp; Checkout API (100 · Block Release)</button>
+        <button data-scenario="whatif" onclick="selectScenario('whatif')">What-If Revert email (0 · Safe to Ship)</button>
+      </div>
+    </section>
+
+    <!-- Scenario Live Telemetry & BFS SVG -->
+    <section class="grid-2">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <h2 id="sc-title">Users &amp; Profile API (1.0.0 → 1.1.0)</h2>
+          <span id="sc-gate" class="gate-pill mono gate-review">Review Required</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin:0.75rem 0;">
+          <svg width="170" height="145" viewBox="0 0 170 145" aria-label="Risk Gauge">
+            <path d="M 30 112 A 60 60 0 1 1 140 112" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M 30 112 A 60 60 0 1 1 140 112" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="254" stroke-dashoffset="89" style="transition: stroke-dashoffset 0.55s ease, stroke 0.35s ease;" />
+            <text id="gauge-score" x="85" y="84" text-anchor="middle" fill="#f8fafc" font-size="30" font-weight="800">65</text>
+            <text x="85" y="104" text-anchor="middle" fill="#94a3b8" class="mono" font-size="10">/ 100 MAX</text>
+          </svg>
+          <div style="flex:1;min-width:190px;">
+            <div class="mono" style="font-size:0.8rem;color:var(--muted);">Score Breakdown (Backend Formula)</div>
+            <div class="bar-track">
+              <div id="bar-base" class="bar-seg" style="width:30%;background:var(--cyan);"></div>
+              <div id="bar-direct" class="bar-seg" style="width:25%;background:var(--rose);"></div>
+              <div id="bar-down" class="bar-seg" style="width:10%;background:var(--amber);"></div>
+            </div>
+            <div id="sc-breakdown" class="mono" style="font-size:0.82rem;">Base +30 · Direct +25 · Downstream +10</div>
+            <p id="sc-desc" style="font-size:0.85rem;color:var(--muted);margin:0.5rem 0 0;">
+              Removes <code>email</code> (Potentially breaking) and adds <code>avatar_url</code> (Non-breaking).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive BFS Stepper -->
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <h2>collections.deque BFS Stepper</h2>
+          <div style="display:flex;gap:0.5rem;">
+            <button onclick="stepBfs()">Step BFS Queue</button>
+            <button onclick="resetBfs()">Reset</button>
+          </div>
+        </div>
+        <svg id="bfs-svg" viewBox="0 0 560 215" style="width:100%;height:auto;margin-top:0.5rem;background:#070d1d;border:1px solid var(--border);border-radius:12px;">
+          <line x1="120" y1="70" x2="215" y2="70" stroke="#475569" stroke-width="2" />
+          <line x1="345" y1="70" x2="410" y2="70" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="345" y1="70" x2="410" y2="155" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
+
+          <g id="n-api" class="bfs-node" transform="translate(15, 42)">
+            <rect width="105" height="56" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/>
+            <text x="52.5" y="25" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">OpenAPI Diff</text>
+            <text x="52.5" y="42" text-anchor="middle" fill="#67e8f9" font-size="9.5" class="mono">email removed</text>
+          </g>
+
+          <g id="n-mobile" class="bfs-node" transform="translate(215, 42)">
+            <rect id="r-mobile" width="130" height="56" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+            <text x="65" y="24" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Mobile App</text>
+            <text id="s-mobile" x="65" y="42" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">queued</text>
+          </g>
+
+          <g id="n-reporting" class="bfs-node" transform="translate(410, 42)">
+            <rect id="r-reporting" width="135" height="56" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+            <text x="67.5" y="24" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Analytics Warehouse</text>
+            <text id="s-reporting" x="67.5" y="42" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">unvisited</text>
+          </g>
+
+          <g id="n-billing" class="bfs-node" transform="translate(410, 128)">
+            <rect id="r-billing" width="135" height="56" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+            <text x="67.5" y="24" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Billing Worker</text>
+            <text id="s-billing" x="67.5" y="42" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="mono">unvisited</text>
+          </g>
+        </svg>
+        <div id="bfs-log" class="mono" style="font-size:0.78rem;color:#67e8f9;margin-top:0.65rem;">
+          Queue initialized: deque(['mobile']) — click "Step BFS Queue" to trace hops.
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Risk Formula Calculator -->
+    <section class="panel">
+      <h2>Interactive Deterministic Risk Calculator (impact/risk.py Formula)</h2>
+      <div class="grid-2">
+        <div class="slider-group">
+          <div>
+            <div class="mono" style="font-size:0.78rem;color:var(--muted);margin-bottom:0.4rem;">Change Classification (Base Points)</div>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="cls-btn" data-base="0" onclick="setBase(0)">Non-breaking (+0)</button>
+              <button class="cls-btn active" data-base="30" onclick="setBase(30)">Potentially breaking (+30)</button>
+              <button class="cls-btn" data-base="60" onclick="setBase(60)">Breaking (+60)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="slider-row">
+              <span>Confirmed Direct Consumers (+25 each, cap 40)</span>
+              <strong id="lbl-direct" class="mono">1 consumer (+25)</strong>
+            </div>
+            <input id="sl-direct" type="range" min="0" max="4" value="1" oninput="recalcFormula()" />
+          </div>
+
+          <div>
+            <div class="slider-row">
+              <span>Additional Potential Downstream (+5 each, cap 15)</span>
+              <strong id="lbl-down" class="mono">2 consumers (+10)</strong>
+            </div>
+            <input id="sl-down" type="range" min="0" max="5" value="2" oninput="recalcFormula()" />
+          </div>
+        </div>
+
+        <div class="stat" style="display:flex;flex-direction:column;justify-content:center;gap:0.65rem;">
+          <div class="stat-label mono">Calculated Change Risk Score</div>
+          <div style="display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;">
+            <span id="calc-score" class="stat-value">65 / 100</span>
+            <span id="calc-gate" class="gate-pill mono gate-review">Review Required</span>
+          </div>
+          <div id="calc-math" class="mono" style="font-size:0.82rem;color:var(--muted);">
+            min(100, 30 + min(1*25, 40) + min(2*5, 15)) = 65
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Metrics Summary -->
+    <section class="grid-4">
+      <div class="stat">
+        <div class="stat-label mono">Evaluation Suite</div>
+        <div class="stat-value" style="color:var(--emerald);">38 / 38</div>
+        <div style="font-size:0.82rem;color:var(--muted);">14 functional + 24 labeled OpenAPI cases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label mono">Backend Tests</div>
+        <div class="stat-value" style="color:var(--cyan);">25 / 25</div>
+        <div style="font-size:0.82rem;color:var(--muted);">unittest integration, BFS, security &amp; mocks</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label mono">Frontend Tests</div>
+        <div class="stat-value" style="color:#a78bfa;">13 / 13</div>
+        <div style="font-size:0.82rem;color:var(--muted);">7 Node test suites covering exports &amp; UI</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label mono">Storage Engine</div>
+        <div class="stat-value" style="color:var(--amber);">Local JSON</div>
+        <div style="font-size:0.82rem;color:var(--muted);">data/consumers.json + data/history.json</div>
+      </div>
+    </section>
+
+    <div class="panel note">
+      <strong>Scope &amp; Honest Disclosures:</strong> Deterministic risk scoring, OpenAPI 3.0.x / 3.1.x diffing, and <code>collections.deque</code> BFS run entirely offline on the FastAPI backend. Optional OpenAI evidence ordering and ImpactBot phrasing require runtime <code>OPENAI_API_KEY</code> + <code>IMPACT_AI_MODEL</code> with billing credits; otherwise both automatically use deterministic fallback. Wildcard CORS and single-user JSON persistence reflect the academic prototype scope. Return to <a href="../README.md">README.md</a>.
+    </div>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      users: {
+        title: "Users & Profile API (1.0.0 → 1.1.0)",
+        score: 65, base: 30, direct: 25, down: 10,
+        gate: "Review Required", gateClass: "gate-review", color: "#f59e0b",
+        desc: "Removes <code>email</code> (Potentially breaking) impacting Mobile App directly and 2 downstream services; adds <code>avatar_url</code> (Non-breaking)."
+      },
+      payments: {
+        title: "Payments & Checkout API (2.0.0 → 2.1.0)",
+        score: 100, base: 60, direct: 40, down: 10,
+        gate: "Block Release", gateClass: "gate-block", color: "#f43f5e",
+        desc: "Adds required header <code>idempotency_key</code> &amp; changes <code>amount</code> type (Breaking, raw 110 capped at 100)."
+      },
+      whatif: {
+        title: "What-If Scenario: Revert email removal",
+        score: 0, base: 0, direct: 0, down: 0,
+        gate: "Safe to Ship", gateClass: "gate-safe", color: "#10b981",
+        desc: "Excluding <code>email</code> removal leaves only additive <code>avatar_url</code> (Non-breaking); backend recalculates score to 0/100."
+      }
+    };
+
+    function selectScenario(key) {
+      const s = SCENARIOS[key];
+      document.querySelectorAll("[data-scenario]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.scenario === key);
+      });
+      document.getElementById("sc-title").textContent = s.title;
+      const gateEl = document.getElementById("sc-gate");
+      gateEl.textContent = s.gate;
+      gateEl.className = "gate-pill mono " + s.gateClass;
+      document.getElementById("gauge-score").textContent = s.score;
+      const arc = document.getElementById("gauge-arc");
+      arc.setAttribute("stroke", s.color);
+      arc.setAttribute("stroke-dashoffset", String(254 - (254 * s.score) / 100));
+      document.getElementById("bar-base").style.width = s.base + "%";
+      document.getElementById("bar-direct").style.width = Math.min(s.direct, 100 - s.base) + "%";
+      document.getElementById("bar-down").style.width = Math.min(s.down, 100 - s.base - Math.min(s.direct, 100 - s.base)) + "%";
+      document.getElementById("sc-breakdown").textContent = `Base +${s.base} · Direct +${s.direct} · Downstream +${s.down}`;
+      document.getElementById("sc-desc").innerHTML = s.desc;
+    }
+
+    let bfsStep = 0;
+    function renderBfs() {
+      const rm = document.getElementById("r-mobile"), sm = document.getElementById("s-mobile");
+      const rr = document.getElementById("r-reporting"), sr = document.getElementById("s-reporting");
+      const rb = document.getElementById("r-billing"), sb = document.getElementById("s-billing");
+      const log = document.getElementById("bfs-log");
+      if (bfsStep === 0) {
+        rm.setAttribute("stroke", "#475569"); sm.textContent = "queued"; sm.setAttribute("fill", "#94a3b8");
+        rr.setAttribute("stroke", "#475569"); sr.textContent = "unvisited"; sr.setAttribute("fill", "#94a3b8");
+        rb.setAttribute("stroke", "#475569"); sb.textContent = "unvisited"; sb.setAttribute("fill", "#94a3b8");
+        log.textContent = "Queue initialized: deque(['mobile']) — click \"Step BFS Queue\" to trace hops.";
+      } else if (bfsStep === 1) {
+        rm.setAttribute("stroke", "#f43f5e"); sm.textContent = "confirmed_direct"; sm.setAttribute("fill", "#fda4af");
+        rr.setAttribute("stroke", "#f59e0b"); sr.textContent = "queued (hop 1)"; sr.setAttribute("fill", "#fcd34d");
+        rb.setAttribute("stroke", "#475569"); sb.textContent = "unvisited";
+        log.textContent = "popleft() -> 'mobile' (confirmed_direct). Enqueued downstream edge 'reporting'.";
+      } else if (bfsStep === 2) {
+        rr.setAttribute("stroke", "#f59e0b"); sr.textContent = "potential_downstream"; sr.setAttribute("fill", "#fcd34d");
+        rb.setAttribute("stroke", "#f59e0b"); sb.textContent = "queued (hop 2)"; sb.setAttribute("fill", "#fcd34d");
+        log.textContent = "popleft() -> 'reporting' (potential_downstream). Enqueued hop-2 edge 'billing-sync'.";
+      } else {
+        rb.setAttribute("stroke", "#f59e0b"); sb.textContent = "potential_downstream"; sb.setAttribute("fill", "#fcd34d");
+        log.textContent = "popleft() -> 'billing-sync' (potential_downstream). Queue empty — traversal complete!";
+      }
+    }
+    function stepBfs() { bfsStep = Math.min(bfsStep + 1, 3); renderBfs(); }
+    function resetBfs() { bfsStep = 0; renderBfs(); }
+
+    let currentBase = 30;
+    function setBase(val) {
+      currentBase = val;
+      document.querySelectorAll(".cls-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.base) === val));
+      recalcFormula();
+    }
+    function recalcFormula() {
+      const dCount = Number(document.getElementById("sl-direct").value);
+      const dnCount = Number(document.getElementById("sl-down").value);
+      const dPts = Math.min(dCount * 25, 40);
+      const dnPts = Math.min(dnCount * 5, 15);
+      const total = Math.min(currentBase + dPts + dnPts, 100);
+      document.getElementById("lbl-direct").textContent = `${dCount} consumer(s) (+${dPts})`;
+      document.getElementById("lbl-down").textContent = `${dnCount} consumer(s) (+${dnPts})`;
+      document.getElementById("calc-score").textContent = `${total} / 100`;
+      const gateEl = document.getElementById("calc-gate");
+      if (total === 0) { gateEl.textContent = "Safe to Ship"; gateEl.className = "gate-pill mono gate-safe"; }
+      else if (total < 70) { gateEl.textContent = "Review Required"; gateEl.className = "gate-pill mono gate-review"; }
+      else { gateEl.textContent = "Block Release"; gateEl.className = "gate-pill mono gate-block"; }
+      document.getElementById("calc-math").textContent =
+        `min(100, ${currentBase} + min(${dCount}*25, 40)=${dPts} + min(${dnCount}*5, 15)=${dnPts}) = ${total}`;
+    }
+  </script>
+</body>
+</html>

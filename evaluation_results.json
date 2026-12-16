@@ -1,0 +1,526 @@
+{
+  "passed": 38,
+  "total": 38,
+  "classification": {
+    "scope": "Synthetic labeled fixtures for supported OpenAPI semantic-diff rules; this measures the rule engine against authored expected outcomes, not generalization to production APIs.",
+    "dataset_version": "1.0",
+    "total_cases": 24,
+    "measured_changes": 24,
+    "accuracy": 1.0,
+    "confusion_matrix_rows_expected_columns_actual": {
+      "non_breaking": {
+        "non_breaking": 7,
+        "potentially_breaking": 0,
+        "breaking": 0,
+        "unclassified": 0
+      },
+      "potentially_breaking": {
+        "non_breaking": 0,
+        "potentially_breaking": 5,
+        "breaking": 0,
+        "unclassified": 0
+      },
+      "breaking": {
+        "non_breaking": 0,
+        "potentially_breaking": 0,
+        "breaking": 12,
+        "unclassified": 0
+      }
+    },
+    "per_class": {
+      "non_breaking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "potentially_breaking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "breaking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "macro_average": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "ai": "Model responses simulated. No live model contacted.",
+  "cases": [
+    {
+      "case_id": "TC-RESP-REMOVE-01",
+      "expected": {
+        "classification": "potentially_breaking",
+        "rule": "RESP-PROP-REMOVE-001",
+        "release_score": 55,
+        "impacts": {
+          "mobile": "confirmed_direct",
+          "web": "no_confirmed_impact"
+        }
+      },
+      "actual": {
+        "classification": "potentially_breaking",
+        "rule": "RESP-PROP-REMOVE-001",
+        "release_score": 55,
+        "impacts": {
+          "mobile": "confirmed_direct",
+          "web": "no_confirmed_impact"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-RESP-ADD-01",
+      "expected": {
+        "classification": "non_breaking",
+        "rule": "RESP-PROP-ADD-001",
+        "release_score": 0,
+        "impacts": {
+          "mobile": "no_confirmed_impact",
+          "web": "no_confirmed_impact"
+        }
+      },
+      "actual": {
+        "classification": "non_breaking",
+        "rule": "RESP-PROP-ADD-001",
+        "release_score": 0,
+        "impacts": {
+          "mobile": "no_confirmed_impact",
+          "web": "no_confirmed_impact"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-DEMO-OP-01",
+      "expected": {
+        "classification": "breaking",
+        "rule": "DEMO-OP-REMOVE-001",
+        "release_score": 100,
+        "impacts": {
+          "mobile": "confirmed_direct",
+          "web": "confirmed_direct"
+        }
+      },
+      "actual": {
+        "classification": "breaking",
+        "rule": "DEMO-OP-REMOVE-001",
+        "release_score": 100,
+        "impacts": {
+          "mobile": "confirmed_direct",
+          "web": "confirmed_direct"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-RISK-01",
+      "expected": {
+        "score": 85,
+        "classification": "breaking"
+      },
+      "actual": {
+        "score": 85,
+        "classification": "breaking"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-RISK-02",
+      "expected": {
+        "score": 60,
+        "reporting": "potential_downstream"
+      },
+      "actual": {
+        "score": 60,
+        "reporting": "potential_downstream"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-RISK-03",
+      "expected": {
+        "score": 60,
+        "downstream": [
+          "reporting"
+        ]
+      },
+      "actual": {
+        "score": 60,
+        "downstream": [
+          "reporting"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "TC-RISK-04",
+      "expected": [
+        60,
+        40,
+        15,
+        115,
+        100,
+        100
+      ],
+      "actual": [
+        60,
+        40,
+        15,
+        115,
+        100,
+        100
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "TC-AI-01",
+      "expected": [
+        "ai_ordered",
+        [
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          }
+        ]
+      ],
+      "actual": [
+        "ai_ordered",
+        [
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          }
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "TC-AI-02",
+      "expected": [
+        "invalid_evidence_order",
+        [
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          }
+        ]
+      ],
+      "actual": [
+        "invalid_evidence_order",
+        [
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          }
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "TC-AI-03",
+      "expected": [
+        "model_unavailable_or_malformed",
+        [
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          }
+        ]
+      ],
+      "actual": [
+        "model_unavailable_or_malformed",
+        [
+          {
+            "evidence_id": "demo-remove-email:change",
+            "text": "GET /users/{id} (email) has a response property removed change. Rule RESP-PROP-REMOVE-001 classifies it as Potentially breaking."
+          },
+          {
+            "evidence_id": "demo-remove-email:risk",
+            "text": "Risk is 55/100. The breakdown is 30 base, 25 direct, and 0 downstream points, capped at 100."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:1",
+            "text": "Mobile App has a confirmed direct conflict for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:impact:2",
+            "text": "Web Dashboard has no confirmed impact for this change."
+          },
+          {
+            "evidence_id": "demo-remove-email:mitigation",
+            "text": "Consider retaining email or updating the consumers with confirmed conflicts before release."
+          }
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "TC-SIM-01",
+      "expected": [
+        55,
+        0,
+        -55,
+        false,
+        true,
+        []
+      ],
+      "actual": [
+        55,
+        0,
+        -55,
+        false,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "TC-API-01",
+      "expected": -55,
+      "actual": -55,
+      "passed": true
+    },
+    {
+      "case_id": "TC-API-02",
+      "expected": 422,
+      "actual": 422,
+      "passed": true
+    },
+    {
+      "case_id": "TC-RISK-05",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-001",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-002",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-003",
+      "expected": "potentially_breaking",
+      "actual": "potentially_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-004",
+      "expected": "potentially_breaking",
+      "actual": "potentially_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-005",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-006",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-007",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-008",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-009",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-010",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-REQ-011",
+      "expected": "potentially_breaking",
+      "actual": "potentially_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-001",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-002",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-003",
+      "expected": "potentially_breaking",
+      "actual": "potentially_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-004",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-005",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-006",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-007",
+      "expected": "potentially_breaking",
+      "actual": "potentially_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-RES-008",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-OP-001",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-OP-002",
+      "expected": "breaking",
+      "actual": "breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-OP-003",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-OP-004",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    },
+    {
+      "case_id": "TC-CLS-OP-005",
+      "expected": "non_breaking",
+      "actual": "non_breaking",
+      "passed": true
+    }
+  ]
+}

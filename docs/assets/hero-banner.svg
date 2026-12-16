@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" role="img" aria-label="API Change Impact Simulator Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1120" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060b19"/>
+      <stop offset="55%" stop-color="#0b152b"/>
+      <stop offset="100%" stop-color="#091124"/>
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="amberRose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.8" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="300" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1120" height="300" rx="18" fill="url(#grid)"/>
+
+  <!-- Ambient glowing orbs -->
+  <circle cx="190" cy="70" r="110" fill="#0ea5e9" fill-opacity="0.12">
+    <animate attributeName="r" values="100;125;100" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="940" cy="230" r="120" fill="#f43f5e" fill-opacity="0.09">
+    <animate attributeName="r" values="110;135;110" dur="7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left Title Block -->
+  <g transform="translate(52, 54)">
+    <rect width="232" height="26" rx="13" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <circle cx="16" cy="13" r="4" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="17" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">
+      RELEASE SAFETY ENGINE v1.0
+    </text>
+
+    <text x="0" y="72" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800">
+      API Change Impact Simulator
+    </text>
+    <text x="0" y="106" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16">
+      Deterministic OpenAPI 3.0/3.1 diffing, collections.deque BFS blast-radius
+    </text>
+    <text x="0" y="130" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16">
+      traversal, What-If rollbacks, immutable audit snapshots &amp; ImpactBot guidance.
+    </text>
+
+    <!-- Pills -->
+    <g transform="translate(0, 158)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="128" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="64" y="18" text-anchor="middle" fill="#38bdf8">FastAPI + React 19</text>
+
+      <rect x="140" y="0" width="136" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="208" y="18" text-anchor="middle" fill="#fbbf24">deque BFS Graph</text>
+
+      <rect x="288" y="0" width="140" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="358" y="18" text-anchor="middle" fill="#34d399">38/38 Eval Checks</text>
+
+      <rect x="440" y="0" width="148" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="514" y="18" text-anchor="middle" fill="#f472b6">25 Py + 13 JS Tests</text>
+    </g>
+  </g>
+
+  <!-- Right Animated Telemetry Card -->
+  <g transform="translate(760, 38)">
+    <rect width="312" height="224" rx="16" fill="#0b1326" stroke="#334155" stroke-width="1.5"/>
+    <text x="22" y="30" fill="#67e8f9" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.4">
+      DETERMINISTIC RISK INDEX
+    </text>
+
+    <!-- Animated arc gauge -->
+    <g transform="translate(156, 126)">
+      <path d="M -62 34 A 72 72 0 1 1 62 34" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M -62 34 A 72 72 0 1 1 62 34" fill="none" stroke="url(#amberRose)" stroke-width="11" stroke-linecap="round" stroke-dasharray="285" stroke-dashoffset="100" filter="url(#glow)">
+        <animate attributeName="stroke-dashoffset" values="260;100;260" dur="5.5s" repeatCount="indefinite"/>
+      </path>
+      <text x="0" y="-4" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="30" font-weight="800">
+        65
+      </text>
+      <text x="0" y="16" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">
+        / 100 MAX CAP
+      </text>
+    </g>
+
+    <!-- Gate Pill -->
+    <rect x="64" y="176" width="184" height="28" rx="14" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="156" y="194" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">
+      REVIEW REQUIRED
+    </text>
+  </g>
+</svg>

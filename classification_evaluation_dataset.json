@@ -1,0 +1,30 @@
+{
+  "dataset_version": "1.0",
+  "description": "Synthetic labeled OpenAPI 3.1 regression cases for supported request, response, parameter, operation, $ref, and allOf changes. Each case isolates one semantic change.",
+  "cases": [
+    {"case_id":"REQ-001","surface":"request_schema","expected":"non_breaking","baseline_schema":{"type":"object","properties":{"id":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"},"nickname":{"type":"string"}}}},
+    {"case_id":"REQ-002","surface":"request_schema","expected":"breaking","baseline_schema":{"type":"object","properties":{"id":{"type":"string"}}},"proposed_schema":{"type":"object","required":["tenant"],"properties":{"id":{"type":"string"},"tenant":{"type":"string"}}}},
+    {"case_id":"REQ-003","surface":"request_schema","expected":"potentially_breaking","baseline_schema":{"type":"object","properties":{"email":{"type":"string"},"id":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"}}}},
+    {"case_id":"REQ-004","surface":"request_schema","expected":"potentially_breaking","baseline_schema":{"type":"object","required":["email"],"properties":{"email":{"type":"string"},"id":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"}}}},
+    {"case_id":"REQ-005","surface":"request_schema","expected":"breaking","baseline_schema":{"type":"object","properties":{"amount":{"type":"integer"}}},"proposed_schema":{"type":"object","properties":{"amount":{"type":"string"}}}},
+    {"case_id":"REQ-006","surface":"request_schema","expected":"breaking","baseline_schema":{"type":"object","properties":{"region":{"type":"string"}}},"proposed_schema":{"type":"object","required":["region"],"properties":{"region":{"type":"string"}}}},
+    {"case_id":"REQ-007","surface":"parameters","expected":"non_breaking","baseline_parameters":[],"proposed_parameters":[{"name":"locale","in":"query","required":false,"schema":{"type":"string"}}]},
+    {"case_id":"REQ-008","surface":"parameters","expected":"breaking","baseline_parameters":[],"proposed_parameters":[{"name":"tenant","in":"header","required":true,"schema":{"type":"string"}}]},
+    {"case_id":"REQ-009","surface":"parameters","expected":"breaking","baseline_parameters":[{"name":"limit","in":"query","required":false,"schema":{"type":"integer"}}],"proposed_parameters":[{"name":"limit","in":"query","required":true,"schema":{"type":"integer"}}]},
+    {"case_id":"REQ-010","surface":"parameters","expected":"breaking","baseline_parameters":[{"name":"limit","in":"query","required":false,"schema":{"type":"integer"}}],"proposed_parameters":[{"name":"limit","in":"query","required":false,"schema":{"type":"string"}}]},
+    {"case_id":"REQ-011","surface":"parameters","expected":"potentially_breaking","baseline_parameters":[{"name":"locale","in":"query","required":false,"schema":{"type":"string"}}],"proposed_parameters":[]},
+    {"case_id":"RES-001","surface":"response_schema","expected":"non_breaking","baseline_schema":{"type":"object","properties":{"id":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"},"avatar_url":{"type":"string"}}}},
+    {"case_id":"RES-002","surface":"response_schema","expected":"non_breaking","baseline_schema":{"type":"object","properties":{"id":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"},"tags":{"type":"array","items":{"type":"string"}}}}},
+    {"case_id":"RES-003","surface":"response_schema","expected":"potentially_breaking","baseline_schema":{"type":"object","properties":{"id":{"type":"string"},"email":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"}}}},
+    {"case_id":"RES-004","surface":"response_schema","expected":"breaking","baseline_schema":{"type":"object","required":["email"],"properties":{"id":{"type":"string"},"email":{"type":"string"}}},"proposed_schema":{"type":"object","properties":{"id":{"type":"string"}}}},
+    {"case_id":"RES-005","surface":"response_schema","expected":"breaking","baseline_schema":{"type":"object","properties":{"amount":{"type":"integer"}}},"proposed_schema":{"type":"object","properties":{"amount":{"type":"number"}}}},
+    {"case_id":"RES-006","surface":"response_status","expected":"breaking","baseline_statuses":["200","201"],"proposed_statuses":["201"]},
+    {"case_id":"RES-007","surface":"response_schema","expected":"potentially_breaking","baseline_schema":{"$ref":"#/components/schemas/Invoice"},"proposed_schema":{"$ref":"#/components/schemas/Invoice"},"baseline_components":{"Invoice":{"type":"object","properties":{"id":{"type":"string"},"amount":{"type":"integer"}}}},"proposed_components":{"Invoice":{"type":"object","properties":{"id":{"type":"string"}}}}},
+    {"case_id":"RES-008","surface":"response_schema","expected":"breaking","baseline_schema":{"$ref":"#/components/schemas/Invoice"},"proposed_schema":{"$ref":"#/components/schemas/Invoice"},"baseline_components":{"Base":{"type":"object","properties":{"amount":{"type":"integer"}}},"Invoice":{"allOf":[{"$ref":"#/components/schemas/Base"}]}},"proposed_components":{"Base":{"type":"object","properties":{"amount":{"type":"string"}}},"Invoice":{"allOf":[{"$ref":"#/components/schemas/Base"}]}}},
+    {"case_id":"OP-001","surface":"operation","method":"get","baseline_exists":true,"proposed_exists":false,"expected":"breaking"},
+    {"case_id":"OP-002","surface":"operation","method":"post","baseline_exists":true,"proposed_exists":false,"expected":"breaking"},
+    {"case_id":"OP-003","surface":"operation","method":"get","baseline_exists":false,"proposed_exists":true,"expected":"non_breaking"},
+    {"case_id":"OP-004","surface":"operation","method":"delete","baseline_exists":false,"proposed_exists":true,"expected":"non_breaking"},
+    {"case_id":"OP-005","surface":"operation","method":"patch","baseline_exists":false,"proposed_exists":true,"expected":"non_breaking"}
+  ]
+}

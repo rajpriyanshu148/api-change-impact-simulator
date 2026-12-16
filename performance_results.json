@@ -1,0 +1,97 @@
+{
+  "method": "POST /api/analyze-specs through in-process FastAPI TestClient",
+  "timed_work": "Request encoding, OpenAPI parsing, diffing, registered-consumer impact analysis, risk scoring, explanation generation, and API response serialization.",
+  "excluded_work": "Generating the synthetic specs, process startup, external network latency, browser rendering, and live AI calls.",
+  "environment": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "warmups_per_size": 2,
+  "measured_repeats_per_size": 7,
+  "results": [
+    {
+      "endpoints": 50,
+      "changes_detected": 1,
+      "input_bytes": {
+        "baseline": 9581,
+        "proposed": 9580
+      },
+      "samples_ms": [
+        8.925,
+        7.333,
+        8.319,
+        6.431,
+        8.173,
+        7.051,
+        8.271
+      ],
+      "min_ms": 6.431,
+      "median_ms": 8.173,
+      "max_ms": 8.925,
+      "endpoints_per_second_at_median": 6117.8
+    },
+    {
+      "endpoints": 100,
+      "changes_detected": 1,
+      "input_bytes": {
+        "baseline": 19081,
+        "proposed": 19080
+      },
+      "samples_ms": [
+        10.392,
+        11.457,
+        11.672,
+        8.657,
+        12.129,
+        10.05,
+        9.034
+      ],
+      "min_ms": 8.657,
+      "median_ms": 10.392,
+      "max_ms": 12.129,
+      "endpoints_per_second_at_median": 9622.5
+    },
+    {
+      "endpoints": 250,
+      "changes_detected": 1,
+      "input_bytes": {
+        "baseline": 47731,
+        "proposed": 47730
+      },
+      "samples_ms": [
+        13.068,
+        14.426,
+        13.314,
+        13.059,
+        14.62,
+        13.977,
+        15.309
+      ],
+      "min_ms": 13.059,
+      "median_ms": 13.977,
+      "max_ms": 15.309,
+      "endpoints_per_second_at_median": 17886.5
+    },
+    {
+      "endpoints": 500,
+      "changes_detected": 1,
+      "input_bytes": {
+        "baseline": 95481,
+        "proposed": 95480
+      },
+      "samples_ms": [
+        33.854,
+        23.23,
+        23.178,
+        25.721,
+        31.188,
+        24.486,
+        28.149
+      ],
+      "min_ms": 23.178,
+      "median_ms": 25.721,
+      "max_ms": 33.854,
+      "endpoints_per_second_at_median": 19439.7
+    }
+  ]
+}
