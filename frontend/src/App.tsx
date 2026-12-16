@@ -1104,7 +1104,7 @@ export default function App() {
 
         {/* Footer */}
         <footer className="text-center text-xs font-mono text-slate-500 dark:text-slate-400 py-3">
-          Release Analysis Engine | OpenAPI 3.0/3.1 | Deployment Status: Not Yet Deployed
+          Release Analysis Engine | OpenAPI 3.0/3.1 | Deployed on Render
         </footer>
       </div>
 

@@ -9,11 +9,13 @@
 [![Evaluation 38/38](https://img.shields.io/badge/Evaluation-38%2F38_Passed-10b981?style=for-the-badge)](evaluation_results.json)
 [![Tests 25+13](https://img.shields.io/badge/Tests-25_Backend_%2B_13_Frontend-22d3ee?style=for-the-badge)](tests/test_modules.py)
 
-### [Open Interactive Infographic (docs/infographic.html)](docs/infographic.html) · [Swagger API Docs](http://127.0.0.1:8000/docs) · [Static Verification Output](API_Impact_Output.html)
+[![Live on Render](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://api-change-impact-simulator.onrender.com/)
+
+### [Live App on Render](https://api-change-impact-simulator.onrender.com/) · [Live Swagger Docs](https://api-change-impact-simulator.onrender.com/docs) · [Interactive Infographic](docs/infographic.html) · [Static Verification Output](API_Impact_Output.html)
 
 </div>
 
-> **Deployment Status:** Verified locally on `http://127.0.0.1:8000`. Cloud manifests (`vercel.json`, `api/index.py`, `Dockerfile`) and a GitHub Pages infographic workflow (`.github/workflows/pages.yml`) are included; the FastAPI app is not deployed to a live remote host yet.
+> **Live Deployment:** Hosted via Docker + Blueprint (`render.yaml`) at **[https://api-change-impact-simulator.onrender.com](https://api-change-impact-simulator.onrender.com/)** (`GET /api/health` verified `200 OK`). Note that the Render free tier spins down after idle periods (cold start ~30–50s) and local JSON persistence (`data/consumers.json`, `data/history.json`) resets on container restarts.
 
 ---
 
