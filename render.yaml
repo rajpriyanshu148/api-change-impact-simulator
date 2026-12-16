@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: api-change-impact-simulator
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: IMPACT_AI_MODEL
+        value: gpt-4o-mini
