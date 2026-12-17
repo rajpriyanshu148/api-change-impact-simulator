@@ -342,6 +342,12 @@ def _live_analysis_answer(
             f"• `{ch.get('endpoint')}`{field} [{ch.get('rule_id')}] — **{cls_label}**, **{c_score}/100**{parts_breakdown}{aff_text}"
         )
 
+    if any(w in effective_text for w in ("score", "risk", "gate")):
+        lines.append("")
+        lines.append(
+            "Release gates: `0` = **Safe to Ship**, `1–69` = **Review Required**, `70–100` = **Block Release** (overall score equals the max individual change score)."
+        )
+
     if wants_mitigation:
         lines.append("")
         lines.append("**Recommended Mitigations (guidance options — verify in What-If Simulator):**")
@@ -505,6 +511,16 @@ def answer_question(request: AssistantRequest) -> AssistantResponse:
             if ch.get("endpoint"):
                 loaded_terms.update(_tokenize(str(ch["endpoint"])))
 
+    asks_formula_only = any(
+        phrase in effective_text
+        for phrase in (
+            "formula",
+            "how is risk calculated",
+            "how does scoring work",
+            "weights",
+            "thresholds",
+        )
+    )
     asks_live = any(
         phrase in effective_text
         for phrase in (
@@ -513,7 +529,17 @@ def answer_question(request: AssistantRequest) -> AssistantResponse:
             "this change", "this api", "mitigat", "how to fix", "how do i fix",
             "direct & downstream", "direct and downstream", "consumer impact", "breakdown",
         )
-    ) or (has_live_analysis and bool(loaded_terms & _tokenize(lower)) and "rule" not in lower)
+    ) or (
+        has_live_analysis
+        and not asks_formula_only
+        and (
+            (bool(loaded_terms & _tokenize(lower)) and "rule" not in lower)
+            or any(
+                phrase in effective_text
+                for phrase in ("the risk score", "risk score", "the release gate", "release score")
+            )
+        )
+    )
 
     scored: list[tuple[int, dict[str, Any]]] = []
     for topic in topics:

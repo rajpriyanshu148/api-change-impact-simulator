@@ -827,6 +827,24 @@ components:
                 self.assertIn("No release analysis is loaded yet", no_ctx.json()["reply"])
                 self.assertEqual(no_ctx.json()["fallback_reason"], "missing_credentials")
 
+                # 2b. Generic "Explain the risk score" uses live run context when loaded
+                live_risk = client.post(
+                    "/api/assistant",
+                    json={"message": "Explain the risk score", "context": sample_ctx},
+                )
+                self.assertEqual(live_risk.status_code, 200)
+                self.assertIn("65/100", live_risk.json()["reply"])
+                self.assertIn("Review Required", live_risk.json()["reply"])
+
+                # 2c. Formula-only question still explains scoring weights cleanly
+                formula_risk = client.post(
+                    "/api/assistant",
+                    json={"message": "What is the scoring formula?", "context": sample_ctx},
+                )
+                self.assertEqual(formula_risk.status_code, 200)
+                self.assertIn("+25", formula_risk.json()["reply"])
+                self.assertIn("Block Release", formula_risk.json()["reply"])
+
                 # 3. Grounded risk breakdown, consumers & clearly separated mitigations
                 mit = client.post(
                     "/api/assistant",

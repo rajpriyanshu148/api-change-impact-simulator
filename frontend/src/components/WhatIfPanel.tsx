@@ -570,7 +570,7 @@ export function WhatIfPanel({
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-slate-900 dark:text-white break-all">
+                        <span className="font-mono text-xs font-bold text-slate-900 dark:text-white break-words">
                           {change.endpoint}
                         </span>
                         {change.field && (
@@ -640,7 +640,7 @@ export function WhatIfPanel({
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
             Changes: Reverted vs. Remaining
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div className="grid grid-cols-1 gap-3.5 text-xs">
             <div className="rounded-xl surface-elevated p-3.5 space-y-2">
               <div className="font-mono font-semibold text-emerald-700 dark:text-emerald-300 uppercase">
                 Reverted ({comparison.revertedChanges.length})
@@ -654,9 +654,9 @@ export function WhatIfPanel({
                   {comparison.revertedChanges.map((c) => (
                     <li
                       key={c.change_id}
-                      className="text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2"
+                      className="text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5"
                     >
-                      <span className="font-mono break-all">
+                      <span className="font-mono break-words min-w-0">
                         {c.endpoint} {c.field ? `(${c.field})` : ""}
                       </span>
                       <span
@@ -685,9 +685,9 @@ export function WhatIfPanel({
                   {comparison.remainingChanges.map((c) => (
                     <li
                       key={c.change_id}
-                      className="text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2"
+                      className="text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5"
                     >
-                      <span className="font-mono break-all">
+                      <span className="font-mono break-words min-w-0">
                         {c.endpoint} {c.field ? `(${c.field})` : ""}
                       </span>
                       <span
