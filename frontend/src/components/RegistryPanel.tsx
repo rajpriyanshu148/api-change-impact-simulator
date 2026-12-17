@@ -190,7 +190,7 @@ export function RegistryPanel({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-600 dark:text-cyan-400">
@@ -261,7 +261,7 @@ export function RegistryPanel({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Consumer List */}
+
         <div className="lg:col-span-7 space-y-3">
           {consumers.length === 0 ? (
             <div className="glass-panel rounded-2xl p-8 text-center space-y-3 text-sm text-slate-600 dark:text-slate-400">
@@ -422,7 +422,6 @@ export function RegistryPanel({
           )}
         </div>
 
-        {/* Add / Edit Consumer Form */}
         <form
           onSubmit={handleSave}
           className="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 space-y-4 h-fit"
@@ -529,7 +528,6 @@ export function RegistryPanel({
             />
           </div>
 
-          {/* Direct Subscriptions (preserves all endpoints cleanly) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">

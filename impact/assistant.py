@@ -15,11 +15,9 @@ from .models import Record
 from .presets import SPEC_PRESETS
 from .registry import registry_store
 
-
 class ChatTurn(Record):
     role: str
     text: str
-
 
 class AssistantRequest(Record):
     message: str
@@ -27,11 +25,9 @@ class AssistantRequest(Record):
     context: dict[str, Any] = {}
     history: tuple[ChatTurn, ...] = ()
 
-
 class AssistantAction(Record):
     label: str
     tab: str
-
 
 class AssistantResponse(Record):
     reply: str
@@ -40,15 +36,12 @@ class AssistantResponse(Record):
     suggestions: tuple[str, ...]
     action: AssistantAction | None = None
 
-
 GREETINGS = {"hi", "hello", "hey", "hii", "hiii", "yo", "hola", "namaste", "good morning", "good afternoon", "good evening"}
 THANKS = {"thanks", "thank you", "thx", "ty", "appreciate it"}
 BYES = {"bye", "goodbye", "see ya", "cya"}
 
-
 def _tokenize(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9_]+", text.lower()))
-
 
 def _format_gate(gate: str | None) -> str:
     return {
@@ -57,14 +50,12 @@ def _format_gate(gate: str | None) -> str:
         "BLOCK_RELEASE": "Block Release",
     }.get(gate or "", gate or "Unknown")
 
-
 def _format_classification(classification: str | None) -> str:
     return {
         "non_breaking": "Non-breaking",
         "potentially_breaking": "Potentially breaking",
         "breaking": "Breaking",
     }.get(classification or "", classification or "Unknown")
-
 
 def _format_impact_text(raw: str) -> str:
     return (
@@ -73,7 +64,6 @@ def _format_impact_text(raw: str) -> str:
         .replace("(potential_direct)", "(Potential Direct Impact)")
         .replace("(no_confirmed_impact)", "(No Confirmed Impact)")
     )
-
 
 def _knowledge_topics() -> list[dict[str, Any]]:
     """Build concise, verified knowledge topics grounded in the actual codebase."""
@@ -283,7 +273,6 @@ def _knowledge_topics() -> list[dict[str, Any]]:
         },
     ]
 
-
 def _default_mitigation_for(change: dict[str, Any]) -> str:
     mitigations = change.get("mitigations") or []
     if mitigations:
@@ -295,7 +284,6 @@ def _default_mitigation_for(change: dict[str, Any]) -> str:
     if cls == "breaking":
         return f"Recommended mitigation: coordinate consumer migration, version the endpoint, or simulate reverting `{field}` in the What-If Simulator."
     return f"Recommended mitigation: keep `{field}` temporarily or coordinate rollout with impacted consumers before removing it."
-
 
 def _live_analysis_answer(
     ctx: dict[str, Any], effective_text: str
@@ -358,7 +346,6 @@ def _live_analysis_answer(
             lines.append(f"• `{ch.get('endpoint')}`{field}: {_default_mitigation_for(ch)}")
 
     return "\n".join(lines), AssistantAction(label="Open What-If Simulator", tab="what-if")
-
 
 def _try_openai(
     message: str,
@@ -432,7 +419,6 @@ def _try_openai(
     except (KeyError, IndexError, TypeError, ValueError):
         return None, "malformed_ai_response"
 
-
 def answer_question(request: AssistantRequest) -> AssistantResponse:
     text = request.message.strip()
     cleaned = re.sub(r"[^a-z0-9\s]", "", text.lower()).strip()
@@ -458,7 +444,6 @@ def answer_question(request: AssistantRequest) -> AssistantResponse:
             action=None,
         )
 
-    # 1. Natural greetings & conversational small-talk (strictly concise!)
     if cleaned in GREETINGS:
         return AssistantResponse(
             reply="Hi! How can I help you with the API Change Impact Simulator?",

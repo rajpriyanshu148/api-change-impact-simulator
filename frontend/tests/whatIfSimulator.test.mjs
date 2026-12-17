@@ -180,7 +180,6 @@ test("change selection sanitizes duplicates and rejects invalid IDs", () => {
   );
   assert.deepEqual(Array.from(sanitized), [emailChange.change_id]);
 
-  // Ignoring unknown toggle target leaves valid selection untouched
   const afterBadToggle = utils.toggleChangeSelection(sanitized, "bogus-id", valid);
   assert.deepEqual(Array.from(afterBadToggle), [emailChange.change_id]);
 
@@ -196,7 +195,6 @@ test("comparison helper accurately reflects backend rollback of email vs avatar_
   const { emailChange, avatarChange, emailScore, avatarScore, analysis } = usersBaselineFixture();
   const changes = [emailChange, avatarChange];
 
-  // Revert email -> only avatar_url stays -> score 0 Safe to Ship, all 3 consumers removed
   const simRevertEmail = {
     baseline: analysis.report,
     scenario: {
@@ -221,7 +219,6 @@ test("comparison helper accurately reflects backend rollback of email vs avatar_
   assert.equal(cmpEmail.removedConsumers.length, 3);
   assert.equal(cmpEmail.remainingConsumers.length, 0);
 
-  // Revert avatar_url -> email stays -> score remains 65 Review Required, 3 consumers remain
   const simRevertAvatar = {
     baseline: analysis.report,
     scenario: {

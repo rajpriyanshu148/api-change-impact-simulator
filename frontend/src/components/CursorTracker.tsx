@@ -21,7 +21,6 @@ export function CursorTracker({ isDark }: CursorTrackerProps) {
   const rawX = useMotionValue(-200);
   const rawY = useMotionValue(-200);
 
-  // Fast dot + trailing spring ring + soft wide spotlight
   const dotX = useSpring(rawX, { stiffness: 900, damping: 42, mass: 0.25 });
   const dotY = useSpring(rawY, { stiffness: 900, damping: 42, mass: 0.25 });
 
@@ -80,7 +79,7 @@ export function CursorTracker({ isDark }: CursorTrackerProps) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
     >
-      {/* Wide ambient cursor spotlight */}
+
       <motion.div
         style={{
           x: glowX,
@@ -95,7 +94,6 @@ export function CursorTracker({ isDark }: CursorTrackerProps) {
         className="absolute w-[420px] h-[420px] rounded-full blur-[40px] transition-opacity duration-300"
       />
 
-      {/* Trailing precision ring */}
       <motion.div
         style={{
           x: ringX,
@@ -117,7 +115,6 @@ export function CursorTracker({ isDark }: CursorTrackerProps) {
         }`}
       />
 
-      {/* Inner tracking dot */}
       <motion.div
         style={{
           x: dotX,
@@ -137,7 +134,6 @@ export function CursorTracker({ isDark }: CursorTrackerProps) {
         }`}
       />
 
-      {/* Click shockwave ripples */}
       <AnimatePresence>
         {ripples.map((r) => (
           <motion.div

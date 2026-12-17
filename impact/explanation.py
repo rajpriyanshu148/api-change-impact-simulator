@@ -6,11 +6,9 @@ import httpx
 from .models import Change, Classification, ImpactStatus, Record
 from .risk import ChangeScore, SCOPE
 
-
 class Statement(Record):
     evidence_id: str
     text: str
-
 
 class Explanation(Record):
     change_id: str
@@ -19,14 +17,12 @@ class Explanation(Record):
     scope: str = SCOPE
     statements: tuple[Statement, ...]
 
-
 def _classification_label(classification: Classification) -> str:
     return {
         Classification.NON_BREAKING: "Non-breaking",
         Classification.POTENTIAL: "Potentially breaking",
         Classification.BREAKING: "Breaking",
     }[classification]
-
 
 def evidence_for(change: Change, score: ChangeScore) -> tuple[Statement, ...]:
     field = f" ({change.field})" if change.field else ""
@@ -101,11 +97,7 @@ def evidence_for(change: Change, score: ChangeScore) -> tuple[Statement, ...]:
         ))
     return tuple(version)
 
-
-# A model can order complete, verified statements. The server renders all text.
-# This prevents valid evidence IDs from being attached to invented prose.
 Orderer = Callable[[tuple[Statement, ...]], object]
-
 
 def explain(change: Change, score: ChangeScore, orderer: Orderer | None = None) -> Explanation:
     statements = evidence_for(change, score)
@@ -125,7 +117,6 @@ def explain(change: Change, score: ChangeScore, orderer: Orderer | None = None) 
             fallback = "invalid_evidence_order"
     return Explanation(change_id=change.change_id, source="template",
                        fallback_reason=fallback, statements=statements)
-
 
 def configured_orderer() -> Orderer | None:
     key = os.getenv("OPENAI_API_KEY")

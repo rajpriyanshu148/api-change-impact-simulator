@@ -10,11 +10,9 @@ from typing import Literal
 
 from .models import ConsumerImpact, ImpactStatus, Label, Record
 
-
 class ConsumerSubscription(Record):
     endpoint: Label
     required_fields: tuple[Label, ...] = ()
-
 
 class RegisteredConsumer(Record):
     consumer_id: Label
@@ -23,7 +21,6 @@ class RegisteredConsumer(Record):
     owner: Label = "Platform Team"
     subscriptions: tuple[ConsumerSubscription, ...] = ()
     depends_on: tuple[Label, ...] = ()
-
 
 DEFAULT_CONSUMERS: tuple[RegisteredConsumer, ...] = (
     RegisteredConsumer(
@@ -98,7 +95,6 @@ DEFAULT_CONSUMERS: tuple[RegisteredConsumer, ...] = (
     ),
 )
 
-
 def _storage_path(filename: str) -> Path:
     local_dir = Path(__file__).resolve().parent.parent / "data"
     try:
@@ -111,7 +107,6 @@ def _storage_path(filename: str) -> Path:
         tmp_dir = Path(os.getenv("TMPDIR", "/tmp")) / "api_impact_data"
         tmp_dir.mkdir(parents=True, exist_ok=True)
         return tmp_dir / filename
-
 
 class ConsumerRegistryStore:
     """JSON-backed CRUD store for registered API consumers."""
@@ -224,13 +219,10 @@ class ConsumerRegistryStore:
     def reset(self) -> list[RegisteredConsumer]:
         return self.save_consumers(list(DEFAULT_CONSUMERS))
 
-
 registry_store = ConsumerRegistryStore()
-
 
 def _matches_endpoint(sub_endpoint: str, target_endpoint: str) -> bool:
     return sub_endpoint.strip().upper() in ("*", target_endpoint.strip().upper())
-
 
 def resolve_consumer_impacts(
     endpoint: str,
@@ -270,7 +262,6 @@ def resolve_consumer_impacts(
             direct_statuses[consumer.consumer_id] = ImpactStatus.CONFIRMED_DIRECT
             continue
 
-        # Field-level check (e.g. response_property_removed, response_type_changed, request_property_removed)
         req_fields = {f for s in matched_subs for f in s.required_fields}
         if field and field in req_fields:
             direct_statuses[consumer.consumer_id] = ImpactStatus.CONFIRMED_DIRECT
@@ -281,14 +272,12 @@ def resolve_consumer_impacts(
         else:
             direct_statuses[consumer.consumer_id] = ImpactStatus.NO_CONFIRMED_IMPACT
 
-    # Build reverse adjacency map: upstream_id -> downstream consumer IDs
     reverse_graph: dict[str, list[str]] = {}
     for consumer in consumers:
         for upstream_id in consumer.depends_on:
             if upstream_id in by_id:
                 reverse_graph.setdefault(upstream_id, []).append(consumer.consumer_id)
 
-    # BFS from confirmed direct consumers to mark multi-hop downstream impact
     queue: deque[str] = deque(
         cid for cid, st in direct_statuses.items() if st == ImpactStatus.CONFIRMED_DIRECT
     )
@@ -309,7 +298,6 @@ def resolve_consumer_impacts(
         elif cid in downstream_visited:
             status = ImpactStatus.POTENTIAL_DOWNSTREAM
         else:
-            # Skip uninvolved unrelated consumers if they have no subscription and no downstream link
             continue
         impacts.append(
             ConsumerImpact(

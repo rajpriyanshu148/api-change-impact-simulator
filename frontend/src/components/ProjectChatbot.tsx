@@ -197,7 +197,6 @@ export function ProjectChatbot({
   );
   const prevAnalysisKeyRef = useRef(analysisKey);
 
-  // Prevent stale conversation history from bleeding across distinct analyses.
   useEffect(() => {
     if (prevAnalysisKeyRef.current !== analysisKey) {
       prevAnalysisKeyRef.current = analysisKey;
@@ -363,7 +362,7 @@ export function ProjectChatbot({
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="glass-panel rounded-2xl w-[370px] max-w-[calc(100vw-1.5rem)] h-[490px] max-h-[76vh] flex flex-col overflow-hidden shadow-2xl"
           >
-            {/* Chat Header */}
+
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-cyan-500/10 to-blue-600/10">
               <div className="flex items-center gap-2.5 min-w-0">
                 <CuteMascotIcon size={34} />
@@ -407,7 +406,6 @@ export function ProjectChatbot({
               </div>
             </div>
 
-            {/* Messages */}
             <div
               ref={scrollRef}
               className="flex-1 overflow-y-auto p-4 space-y-3 text-xs leading-relaxed"
@@ -483,7 +481,6 @@ export function ProjectChatbot({
               )}
             </div>
 
-            {/* Quick Prompt Chips */}
             <div className="px-3 py-2 border-t border-slate-200/70 dark:border-slate-800/80 flex gap-1.5 overflow-x-auto">
               {suggestions.map((q) => (
                 <button
@@ -498,7 +495,6 @@ export function ProjectChatbot({
               ))}
             </div>
 
-            {/* Input Validation & Form */}
             <div className="border-t border-slate-200 dark:border-slate-800">
               {inputError && (
                 <div
@@ -540,7 +536,6 @@ export function ProjectChatbot({
         )}
       </AnimatePresence>
 
-      {/* Floating Launcher */}
       <div className="flex items-center gap-2.5">
         {!open && (
           <motion.button

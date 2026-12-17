@@ -12,9 +12,8 @@ from .models import AnalysisInput, Change, Classification
 from .registry import RegisteredConsumer, resolve_consumer_impacts
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
-MAX_SPEC_BYTES = 2 * 1024 * 1024  # 2 MiB max per specification document
+MAX_SPEC_BYTES = 2 * 1024 * 1024
 _OPENAPI_VERSION_RE = re.compile(r"^3\.[01](\.[0-9]+)?([+-].*)?$")
-
 
 def parse_openapi_spec(raw: str | dict[str, Any]) -> dict[str, Any]:
     """Parse an OpenAPI JSON or YAML document and validate top-level structure."""
@@ -86,7 +85,6 @@ def parse_openapi_spec(raw: str | dict[str, Any]) -> dict[str, Any]:
                     )
     return doc
 
-
 def resolve_ref(doc: dict[str, Any], node: Any, seen: set[str] | None = None) -> Any:
     """Resolve local JSON Pointer $ref references safely with cycle detection."""
     if not isinstance(node, dict) or "$ref" not in node:
@@ -107,7 +105,6 @@ def resolve_ref(doc: dict[str, Any], node: Any, seen: set[str] | None = None) ->
         else:
             return {}
     return resolve_ref(doc, target, seen)
-
 
 def extract_schema_properties(
     doc: dict[str, Any], schema: Any, seen: set[str] | None = None
@@ -151,7 +148,6 @@ def extract_schema_properties(
 
     return props
 
-
 def _extract_response_map(doc: dict[str, Any], op: dict[str, Any]) -> dict[str, dict[str, dict[str, Any]]]:
     responses = op.get("responses") or {}
     out: dict[str, dict[str, dict[str, Any]]] = {}
@@ -171,7 +167,6 @@ def _extract_response_map(doc: dict[str, Any], op: dict[str, Any]) -> dict[str, 
         else:
             out[code_str] = {}
     return out
-
 
 def _extract_request_fields(doc: dict[str, Any], path_item: dict[str, Any], op: dict[str, Any]) -> dict[str, dict[str, Any]]:
     fields: dict[str, dict[str, Any]] = {}
@@ -210,10 +205,8 @@ def _extract_request_fields(doc: dict[str, Any], path_item: dict[str, Any], op: 
                 }
     return fields
 
-
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:48] or "item"
-
 
 def diff_openapi_specs(
     baseline_raw: str | dict[str, Any],
@@ -309,7 +302,6 @@ def diff_openapi_specs(
 
             assert isinstance(old_op, dict) and isinstance(new_op, dict)
 
-            # 1. Request parameters & body fields
             for key in sorted(new_req.keys() - old_req.keys()):
                 meta = new_req[key]
                 is_req = meta["required"]
@@ -352,7 +344,6 @@ def diff_openapi_specs(
                         classification=Classification.BREAKING,
                     )
 
-            # 2. Response 2xx status codes and schema properties
             old_resps = old_resp
             new_resps = new_resp
 

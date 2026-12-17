@@ -132,7 +132,7 @@ export function HistoryAuditPanel({
 
   return (
     <div className="space-y-6">
-      {/* Saved Analysis History */}
+
       <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -439,7 +439,6 @@ export function HistoryAuditPanel({
         </div>
       )}
 
-      {/* Engine Verification & Confusion Matrix */}
       {evalData && matrix && (
         <div className="space-y-4">
           <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">

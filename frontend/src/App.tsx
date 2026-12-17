@@ -200,7 +200,6 @@ export default function App() {
     }
   };
 
-  // Initial bootstrap: health, presets, consumers, history, and starter spec analysis
   useEffect(() => {
     api.health().then(setHealth).catch(() => setHealth(null));
     api.listConsumers().then(setConsumers).catch(() => setConsumers([]));
@@ -261,7 +260,7 @@ export default function App() {
         setHistory(updatedHist);
       }
     } catch (err) {
-      // Never retain or display a stale successful analysis state when the backend request fails
+
       setAnalysis(null);
       setAnalyzedSpecs(null);
       const raw = err instanceof Error ? err.message : "Failed to analyze specifications";
@@ -335,7 +334,7 @@ export default function App() {
     setExportStatus(null);
     setActiveTab("analyzer");
     if (entry.snapshot) {
-      // Restore the exact stored historical snapshot without recalculating against current registry.
+
       setAnalysis(entry.snapshot);
       setAnalyzedSpecs({
         baseline: entry.baseline_spec,
@@ -394,7 +393,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative overflow-x-clip">
-      {/* Background Grid & Subtle Ambient Lighting */}
+
       <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-80" />
       <motion.div
         animate={{
@@ -414,7 +413,7 @@ export default function App() {
       <CursorTracker isDark={isDark} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-24 sm:pt-5 space-y-5">
-        {/* Header */}
+
         <header className="relative glass-panel rounded-2xl px-4 sm:px-5 py-4 pr-16 sm:pr-20 flex flex-wrap items-center justify-between gap-4">
           <ThemeBulb isDark={isDark} onToggle={() => setIsDark((d) => !d)} />
           <div className="flex items-center gap-3.5 min-w-0">
@@ -465,7 +464,6 @@ export default function App() {
           </div>
         </header>
 
-        {/* Plain-English 3-Step Orientation Bar */}
         <div className="glass-panel rounded-2xl px-4 sm:px-5 py-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div className="flex items-start sm:items-center gap-3">
             <span className="w-6 h-6 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300 font-mono font-bold flex items-center justify-center shrink-0">
@@ -493,7 +491,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Animated Navigation Tabs */}
         <nav
           role="tablist"
           aria-label="Primary application sections"
@@ -533,7 +530,6 @@ export default function App() {
           })}
         </nav>
 
-        {/* Main View */}
         <AnimatePresence mode="wait">
           {activeTab === "analyzer" && (
             <motion.div
@@ -545,7 +541,7 @@ export default function App() {
               transition={{ duration: 0.2 }}
               className="space-y-6"
             >
-              {/* OpenAPI Input Workspace */}
+
               <div className="glass-panel rounded-2xl p-4 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -586,7 +582,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Optional AI Ordering Checkbox + Clear Technical Scope */}
                 <div className="rounded-xl surface-elevated px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <label
                     className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
@@ -606,7 +601,6 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Starter Specification Templates */}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-mono text-slate-500 dark:text-slate-400 mr-1">
                     Starter Specs:
@@ -631,7 +625,7 @@ export default function App() {
 
                 {showSpecEditor && (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
-                    {/* Baseline Editor */}
+
                     <div className="rounded-xl surface-elevated p-3.5 space-y-2 border-l-4 border-l-slate-400 dark:border-l-slate-500">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -683,7 +677,6 @@ export default function App() {
                       />
                     </div>
 
-                    {/* Proposed Editor */}
                     <div className="rounded-xl surface-elevated p-3.5 space-y-2 border-l-4 border-l-cyan-500">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -737,7 +730,6 @@ export default function App() {
                   </div>
                 )}
 
-                {/* Unified Analysis Status Banner */}
                 <div aria-live="polite">
                   {analysisStatus.kind === "analyzing" && (
                     <div className="rounded-xl bg-cyan-500/10 border border-cyan-500/35 p-3 text-xs font-mono text-cyan-800 dark:text-cyan-200 flex items-center gap-2">
@@ -800,7 +792,7 @@ export default function App() {
 
               {analysis && (
                 <>
-                  {/* Release Gate Verdict + Export Bar */}
+
                   <div
                     className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-4 ${gateMeta.classes}`}
                   >
@@ -896,7 +888,6 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* Multi-Change Selector */}
                   {changes.length > 0 && (
                     <div className="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -958,7 +949,6 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* Risk Gauge + Dependency Blast Graph */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                     <div className="lg:col-span-5 xl:col-span-4">
                       <RiskGauge
@@ -989,13 +979,11 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Evidence Statements */}
                   <EvidenceStream
                     explanation={activeExplanation}
                     highlightConsumerName={selectedConsumerName}
                   />
 
-                  {/* Technical Audit JSON Toggle */}
                   <div className="glass-panel rounded-2xl p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
@@ -1102,7 +1090,6 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Footer */}
         <footer className="text-center text-xs font-mono text-slate-500 dark:text-slate-400 py-3">
           Release Analysis Engine | OpenAPI 3.0/3.1 | Deployed on Render
         </footer>

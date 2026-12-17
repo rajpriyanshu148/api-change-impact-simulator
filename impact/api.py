@@ -21,7 +21,6 @@ from .presets import SPEC_PRESETS
 from .registry import RegisteredConsumer, registry_store
 from .risk import ReleaseScore, score_release
 
-
 def _load_local_env() -> None:
     """Load optional key=value pairs from project or home .env without overriding env vars."""
     candidates = (
@@ -41,7 +40,6 @@ def _load_local_env() -> None:
             if key and val:
                 os.environ.setdefault(key, val)
 
-
 _load_local_env()
 
 app = FastAPI(title="API Change Impact Simulator", version="1.0.0")
@@ -54,7 +52,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 def release_gate(score: int) -> str:
     if score == 0:
         return "SAFE_TO_SHIP"
@@ -62,27 +59,22 @@ def release_gate(score: int) -> str:
         return "REVIEW_REQUIRED"
     return "BLOCK_RELEASE"
 
-
 class AnalyzeRequest(AnalysisInput):
     explain_with_ai: bool = False
-
 
 class AnalysisReport(Record):
     input: AnalysisInput
     risk: ReleaseScore
     explanations: tuple[Explanation, ...]
 
-
 class WhatIfRequest(Record):
     baseline: AnalysisInput
     scenario: AnalysisInput
-
 
 class WhatIfReport(Record):
     baseline: AnalysisReport
     scenario: AnalysisReport
     score_delta: int = Field(ge=-100, le=100)
-
 
 class AnalyzeSpecsRequest(Record):
     baseline_spec: str
@@ -90,20 +82,17 @@ class AnalyzeSpecsRequest(Record):
     explain_with_ai: bool = False
     save_to_history: bool = True
 
-
 class SpecAnalysisReport(Record):
     report: AnalysisReport
     gate: str
     metadata: dict
     consumers: tuple[RegisteredConsumer, ...]
 
-
 class WhatIfSpecsRequest(Record):
     baseline_spec: str
     proposed_spec: str
     reverted_change_ids: tuple[str, ...] = ()
     explain_with_ai: bool = False
-
 
 class WhatIfSpecsReport(Record):
     baseline: AnalysisReport
@@ -112,7 +101,6 @@ class WhatIfSpecsReport(Record):
     scenario_gate: str
     score_delta: int = Field(ge=-100, le=100)
     metadata: dict
-
 
 def report(analysis: AnalysisInput, ai: bool = False) -> AnalysisReport:
     score = score_release(analysis)
@@ -126,7 +114,6 @@ def report(analysis: AnalysisInput, ai: bool = False) -> AnalysisReport:
         ),
     )
 
-
 def compare(baseline: AnalysisInput, scenario: AnalysisInput) -> WhatIfReport:
     before, after = report(baseline), report(scenario)
     return WhatIfReport(
@@ -135,9 +122,7 @@ def compare(baseline: AnalysisInput, scenario: AnalysisInput) -> WhatIfReport:
         score_delta=after.risk.release_score - before.risk.release_score,
     )
 
-
 router = APIRouter()
-
 
 @router.get("/health")
 def health() -> dict:
@@ -150,26 +135,21 @@ def health() -> dict:
         ),
     }
 
-
 @router.post("/analyze", response_model=AnalysisReport)
 def analyze(request: AnalyzeRequest) -> AnalysisReport:
     return report(AnalysisInput(changes=request.changes), request.explain_with_ai)
-
 
 @router.post("/what-if", response_model=WhatIfReport)
 def what_if(request: WhatIfRequest) -> WhatIfReport:
     return compare(request.baseline, request.scenario)
 
-
 @router.get("/presets")
 def presets() -> list[dict]:
     return SPEC_PRESETS
 
-
 @router.get("/consumers", response_model=list[RegisteredConsumer])
 def list_consumers() -> list[RegisteredConsumer]:
     return registry_store.list_consumers()
-
 
 @router.post("/consumers", response_model=list[RegisteredConsumer])
 def upsert_consumer(consumer: RegisteredConsumer) -> list[RegisteredConsumer]:
@@ -177,7 +157,6 @@ def upsert_consumer(consumer: RegisteredConsumer) -> list[RegisteredConsumer]:
         return registry_store.upsert_consumer(consumer)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-
 
 @router.put("/consumers/{consumer_id}", response_model=list[RegisteredConsumer])
 def update_consumer(
@@ -190,16 +169,13 @@ def update_consumer(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-
 @router.delete("/consumers/{consumer_id}", response_model=list[RegisteredConsumer])
 def delete_consumer(consumer_id: str) -> list[RegisteredConsumer]:
     return registry_store.delete_consumer(consumer_id)
 
-
 @router.post("/consumers/reset", response_model=list[RegisteredConsumer])
 def reset_consumers() -> list[RegisteredConsumer]:
     return registry_store.reset()
-
 
 @router.post("/analyze-specs", response_model=SpecAnalysisReport)
 def analyze_specs(request: AnalyzeSpecsRequest) -> SpecAnalysisReport:
@@ -243,7 +219,6 @@ def analyze_specs(request: AnalyzeSpecsRequest) -> SpecAnalysisReport:
 
     return result
 
-
 @router.post("/what-if-specs", response_model=WhatIfSpecsReport)
 def what_if_specs(request: WhatIfSpecsRequest) -> WhatIfSpecsReport:
     consumers = registry_store.list_consumers()
@@ -282,14 +257,12 @@ def what_if_specs(request: WhatIfSpecsRequest) -> WhatIfSpecsReport:
         metadata={"baseline": base_meta, "scenario": scenario_meta},
     )
 
-
 @router.get("/history")
 def list_history() -> list[dict]:
     try:
         return history_store.list_entries()
     except ValueError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
-
 
 @router.get("/history/{entry_id}")
 def get_history_entry(entry_id: str) -> dict:
@@ -300,7 +273,6 @@ def get_history_entry(entry_id: str) -> dict:
     except ValueError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
-
 @router.delete("/history/{entry_id}")
 def delete_history_entry(entry_id: str) -> list[dict]:
     try:
@@ -310,18 +282,15 @@ def delete_history_entry(entry_id: str) -> list[dict]:
     except ValueError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
-
 @router.delete("/history")
 def clear_history() -> list[dict]:
     return history_store.clear()
-
 
 @router.post("/assistant", response_model=AssistantResponse)
 def assistant(request: AssistantRequest) -> AssistantResponse:
     if not request.message.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
     return answer_question(request)
-
 
 @router.get("/demo/{scenario}", response_model=AnalysisReport)
 def demo(
@@ -337,14 +306,12 @@ def demo(
         return report(demo_diff(spec("1.1.0"), spec("1.2.0")))
     return report(demo_diff(spec("1.0.0"), spec("1.1.0"), scenario == "downstream"))
 
-
 @router.get("/demo-what-if", response_model=WhatIfReport)
 def demo_what_if() -> WhatIfReport:
     old, proposed = spec("1.0.0"), spec("1.1.0")
     return compare(
         demo_diff(old, proposed), demo_diff(old, restore_email(old, proposed))
     )
-
 
 @router.get("/evaluation")
 def evaluation(refresh: bool = False) -> dict:
@@ -355,8 +322,6 @@ def evaluation(refresh: bool = False) -> dict:
 
     return run_evaluation()
 
-
-# Expose routes both at root (for compatibility with original endpoints/tests) and under /api
 app.include_router(router)
 app.include_router(router, prefix="/api")
 

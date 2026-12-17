@@ -89,11 +89,9 @@ function renderConsumerCardName(name: string) {
   );
 }
 
-/** Wrap a label cleanly across at most two balanced lines without awkward connector breaks. */
 function wrapLabel(text: string, maxChars = 26): [string, string | null] {
   if (text.length <= maxChars) return [text, null];
 
-  // Prefer splitting cleanly before a parenthetical suffix like "Mobile App (iOS / Android)"
   const parenIdx = text.indexOf(" (");
   if (parenIdx > 0) {
     const head = text.slice(0, parenIdx).trim();
@@ -237,8 +235,6 @@ export function BlastGraph({
     );
   };
 
-  // Column X layout on 1160px canvas so edges never cross over node text:
-  // Endpoint: [20..185], Delta: [225..390], Direct: [465..750], Downstream: [835..1120]
   const maxTierCount = Math.max(directImpacts.length, downstreamImpacts.length, 1);
   const svgHeight = Math.max(320, maxTierCount * 114 + 48);
   const centerY = svgHeight / 2;
@@ -304,10 +300,9 @@ export function BlastGraph({
               role="img"
               aria-label={`Dependency topology for ${change.endpoint}`}
             >
-              {/* Endpoint -> Delta */}
+
               {renderEdge("ep-chg", 185, centerY, 225, centerY, "#0ea5e9", true)}
 
-              {/* Delta -> Direct Consumers */}
               {directNodes.map(({ impact, left, y }) => {
                 const meta = statusMeta(impact.status);
                 return renderEdge(
@@ -321,7 +316,6 @@ export function BlastGraph({
                 );
               })}
 
-              {/* Upstream -> Downstream edges */}
               {downstreamNodes.map(({ impact, left, y }) => {
                 const meta = statusMeta(impact.status);
                 const reg = consumerMetaById.get(impact.consumer_id);
@@ -346,7 +340,6 @@ export function BlastGraph({
                 );
               })}
 
-              {/* Endpoint Node (165x74) */}
               <g transform={`translate(20, ${centerY - 37})`}>
                 <title>{`OpenAPI Endpoint: ${change.endpoint}`}</title>
                 <rect
@@ -394,7 +387,6 @@ export function BlastGraph({
                 )}
               </g>
 
-              {/* Change Delta Node (165x82) */}
               <g transform={`translate(225, ${centerY - 41})`}>
                 <title>{`${change.kind.replace(/_/g, " ")} (${formatClassification(change.classification)})`}</title>
                 <motion.rect
@@ -459,7 +451,6 @@ export function BlastGraph({
                 </text>
               </g>
 
-              {/* Direct Consumer Nodes (285x82) */}
               {directNodes.map(({ impact, left, y }) => {
                 const meta = statusMeta(impact.status);
                 const selected = selectedConsumerId === impact.consumer_id;
@@ -541,7 +532,6 @@ export function BlastGraph({
                 );
               })}
 
-              {/* Downstream Consumer Nodes (285x82) */}
               {downstreamNodes.map(({ impact, left, y }) => {
                 const meta = statusMeta(impact.status);
                 const selected = selectedConsumerId === impact.consumer_id;

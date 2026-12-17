@@ -87,7 +87,6 @@ export function RiskGauge({
     ? Math.min(changeScore.downstream_points, 100 - basePct - directPct)
     : 0;
 
-  // Threshold angles along the 240° gauge arc (150° = 0, 390° = 100)
   const angleFor = (val: number) => ((150 + (val / 100) * 240) * Math.PI) / 180;
   const cutoff70 = angleFor(70);
   const cutoff0 = angleFor(0);
@@ -139,7 +138,6 @@ export function RiskGauge({
           </div>
         )}
 
-      {/* Radial Gauge with explicit non-color threshold ticks & labels */}
       <div className="relative flex items-center justify-center my-4">
         <svg
           viewBox="0 0 220 200"
@@ -157,7 +155,6 @@ export function RiskGauge({
             </filter>
           </defs>
 
-          {/* Outer segmented threshold guide ring (0–69 dashed vs 70–100 solid) */}
           <circle
             cx="110"
             cy="110"
@@ -179,7 +176,6 @@ export function RiskGauge({
             transform="rotate(318 110 110)"
           />
 
-          {/* Main track */}
           <circle
             cx="110"
             cy="110"
@@ -192,7 +188,6 @@ export function RiskGauge({
             transform="rotate(150 110 110)"
           />
 
-          {/* Active score arc */}
           <motion.circle
             cx="110"
             cy="110"
@@ -207,7 +202,6 @@ export function RiskGauge({
             filter="url(#gauge-glow)"
           />
 
-          {/* Cutoff boundary markers at 0, 70, and 100 */}
           {[cutoff0, cutoff70, cutoff100].map((angle, i) => (
             <line
               key={i}
@@ -221,7 +215,6 @@ export function RiskGauge({
             />
           ))}
 
-          {/* Numeric threshold labels around the gauge */}
           <text
             x={labelCoord(0, 113).x}
             y={labelCoord(0, 113).y + 4}
@@ -279,7 +272,6 @@ export function RiskGauge({
         </div>
       </div>
 
-      {/* Explicit 3-Threshold Zone Strip (icon + text + active border/marker, non-color accessible) */}
       <div
         className="grid grid-cols-3 gap-1.5 mb-3 relative z-10 text-[10px] font-mono"
         aria-label="Release gate thresholds"
@@ -403,7 +395,6 @@ export function RiskGauge({
           </div>
         )}
 
-        {/* Explicit deterministic scoring explanation */}
         <div className="rounded-xl surface-code p-3 text-[11px] text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
           <div className="flex items-start gap-1.5 font-semibold text-slate-800 dark:text-slate-100">
             <Info className="w-3.5 h-3.5 text-cyan-500 shrink-0 mt-0.5" />

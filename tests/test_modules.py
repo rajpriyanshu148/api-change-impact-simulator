@@ -13,7 +13,6 @@ from impact.history import HistoryStore
 from impact.openapi_diff import diff_openapi_specs
 from impact.registry import ConsumerRegistryStore, ConsumerSubscription, RegisteredConsumer
 
-
 class IntegrationTests(unittest.TestCase):
     def test_labelled_cases(self):
         evaluation = run_evaluation()
@@ -154,7 +153,6 @@ components:
                     self.assertEqual(wi_data["scenario_gate"], "SAFE_TO_SHIP")
                     self.assertLess(wi_data["score_delta"], 0)
 
-                    # Consumer CRUD
                     upserted = client.post(
                         "/api/consumers",
                         json={
@@ -175,12 +173,10 @@ components:
                     self.assertEqual(deleted.status_code, 200)
                     self.assertFalse(any(c["consumer_id"] == "cli-tool" for c in deleted.json()))
 
-                    # History check
                     hist = client.get("/api/history")
                     self.assertEqual(hist.status_code, 200)
                     self.assertEqual(len(hist.json()), 1)
 
-                    # Invalid OpenAPI error check
                     bad = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": "not: [valid", "proposed_spec": "{}"},
@@ -283,7 +279,6 @@ components:
             self.assertIn("RESP-TYPE-CHANGE-001", body["reply"])
             self.assertEqual(body["action"]["tab"], "what-if")
 
-            # Compound arbitrary technical question (not pre-fed chip)
             compound = client.post(
                 "/api/assistant",
                 json={
@@ -297,7 +292,6 @@ components:
             self.assertIn("JSON", c_reply)
             self.assertIn("deque", c_reply)
 
-            # Deployment / file architecture question
             deploy = client.post(
                 "/api/assistant",
                 json={
@@ -309,7 +303,6 @@ components:
             self.assertEqual(deploy.status_code, 200)
             self.assertIn("vercel.json", deploy.json()["reply"])
 
-            # Concise greeting without dumping live snapshot
             hi = client.post(
                 "/api/assistant",
                 json={
@@ -347,7 +340,6 @@ components:
             self.assertEqual(missing_paths.status_code, 400)
             self.assertIn("paths", missing_paths.json()["detail"])
 
-            # Verify overall release score is strictly max(individual change scores)
             presets = client.get("/api/presets").json()
             payments = next(p for p in presets if p["id"] == "payments-checkout")
             with patch.dict(os.environ, {"OPENAI_API_KEY": "", "IMPACT_AI_MODEL": ""}):
@@ -369,7 +361,6 @@ components:
             change_scores = [c["score"] for c in rep["risk"]["changes"]]
             self.assertEqual(rep["risk"]["release_score"], max(change_scores))
             self.assertGreater(len(set(change_scores)), 1)
-            # Without OPENAI_API_KEY configured, AI ordering falls back to template
             self.assertTrue(all(e["source"] == "template" for e in rep["explanations"]))
 
     def test_downstream_score_reflects_registry_dependency_graph(self):
@@ -401,7 +392,6 @@ components:
                     self.assertIn("Non-breaking", explanations_blob)
                     self.assertNotIn("non breaking", explanations_blob.lower())
 
-                    # Add a third downstream consumer depending on billing-sync -> +5 downstream points (total 15)
                     client.post(
                         "/api/consumers",
                         json={
@@ -438,7 +428,6 @@ components:
                     users = next(p for p in presets if p["id"] == "users-service")
                     payments = next(p for p in presets if p["id"] == "payments-checkout")
 
-                    # Baseline Users & Profile API analysis
                     base_res = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": False},
@@ -454,7 +443,6 @@ components:
                     self.assertEqual(email_score["direct_points"], 25)
                     self.assertEqual(email_score["downstream_points"], 10)
 
-                    # 1. No changes selected
                     none_res = client.post(
                         "/api/what-if-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "reverted_change_ids": []},
@@ -464,7 +452,6 @@ components:
                     self.assertEqual(none_res["score_delta"], 0)
                     self.assertEqual(len(none_res["scenario"]["input"]["changes"]), 2)
 
-                    # 2. Revert only the potentially breaking change (email) -> score 0 Safe to Ship
                     rev_email = client.post(
                         "/api/what-if-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "reverted_change_ids": [email_chg["change_id"]]},
@@ -474,7 +461,6 @@ components:
                     self.assertEqual(rev_email["score_delta"], -65)
                     self.assertEqual([c["field"] for c in rev_email["scenario"]["input"]["changes"]], ["avatar_url"])
 
-                    # 3. Revert only the non-breaking change (avatar_url) -> score remains 65 Review Required
                     rev_avatar = client.post(
                         "/api/what-if-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "reverted_change_ids": [avatar_chg["change_id"]]},
@@ -485,7 +471,6 @@ components:
                     self.assertEqual([c["field"] for c in rev_avatar["scenario"]["input"]["changes"]], ["email"])
                     self.assertEqual(rev_avatar["scenario"]["risk"]["changes"][0]["downstream_points"], 10)
 
-                    # 4. Revert every detected change -> 0 remaining changes, 0 score
                     rev_all = client.post(
                         "/api/what-if-specs",
                         json={
@@ -499,7 +484,6 @@ components:
                     self.assertEqual(rev_all["scenario_gate"], "SAFE_TO_SHIP")
                     self.assertEqual(rev_all["score_delta"], -65)
 
-                    # 5. Multiple changes rollback on Payments & Checkout API (revert two Breaking changes -> drops from 100 Block to 65 Review)
                     pay_base = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": payments["baseline"], "proposed_spec": payments["proposed"], "save_to_history": False},
@@ -517,7 +501,6 @@ components:
                     self.assertEqual(pay_sim["scenario_gate"], "REVIEW_REQUIRED")
                     self.assertEqual(pay_sim["score_delta"], -35)
 
-                    # 6. Invalid / unknown change ID returns HTTP 400
                     invalid = client.post(
                         "/api/what-if-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "reverted_change_ids": ["nonexistent-id-999"]},
@@ -525,7 +508,6 @@ components:
                     self.assertEqual(invalid.status_code, 400)
                     self.assertIn("Unknown or invalid change ID", invalid.json()["detail"])
 
-                    # 7. Original analysis remains unmodified after consecutive simulations
                     recheck = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": False},
@@ -549,14 +531,12 @@ components:
                     presets = client.get("/api/presets").json()
                     users = next(p for p in presets if p["id"] == "users-service")
 
-                    # Record unrelated history entry to verify registry reset doesn't touch history
                     client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": True},
                     )
                     self.assertEqual(len(client.get("/api/history").json()), 1)
 
-                    # Self-dependency and unknown upstream dependency are rejected (HTTP 400)
                     self_dep = client.post(
                         "/api/consumers",
                         json={"consumer_id": "self-svc", "consumer_name": "Self Service", "depends_on": ["self-svc"]},
@@ -568,20 +548,17 @@ components:
                     )
                     self.assertEqual(unknown_dep.status_code, 400)
 
-                    # Duplicate ID prevention in store create_consumer
                     with self.assertRaises(ValueError):
                         api_mod.registry_store.create_consumer(
                             RegisteredConsumer(consumer_id="mobile", consumer_name="Duplicate Mobile")
                         )
 
-                    # Update missing consumer via PUT -> 404
                     missing_put = client.put(
                         "/api/consumers/nonexistent",
                         json={"consumer_id": "nonexistent", "consumer_name": "Ghost"},
                     )
                     self.assertEqual(missing_put.status_code, 404)
 
-                    # Controlled chain: Mobile App -> Analytics Service -> Reporting Worker -> Billing Worker (+ Unrelated + Diamond + Cycle)
                     for cid in ("mobile", "web", "partner-webhook", "reporting", "billing-sync"):
                         client.delete(f"/api/consumers/{cid}")
 
@@ -616,7 +593,7 @@ components:
                             "tier": "critical",
                             "owner": "FinOps",
                             "subscriptions": [],
-                            "depends_on": ["reporting-worker", "analytics-svc"],  # diamond path
+                            "depends_on": ["reporting-worker", "analytics-svc"],
                         },
                         {
                             "consumer_id": "unrelated-svc",
@@ -631,7 +608,6 @@ components:
                         res = client.post("/api/consumers", json=item)
                         self.assertEqual(res.status_code, 200, res.text)
 
-                    # Edit Analytics Service via PUT -> persists in-place & adds cycle edge from Billing Worker
                     put_analytics = client.put(
                         "/api/consumers/analytics-svc",
                         json={
@@ -640,12 +616,11 @@ components:
                             "tier": "critical",
                             "owner": "Data Platform",
                             "subscriptions": [],
-                            "depends_on": ["mobile-app", "billing-worker"],  # cycle!
+                            "depends_on": ["mobile-app", "billing-worker"],
                         },
                     )
                     self.assertEqual(put_analytics.status_code, 200)
 
-                    # Simulate backend restart: fresh ConsumerRegistryStore reading same consumers.json
                     restarted_store = ConsumerRegistryStore(reg_path)
                     restarted_list = restarted_store.list_consumers()
                     self.assertEqual(
@@ -657,7 +632,6 @@ components:
                         "Analytics Service v2",
                     )
 
-                    # Analyze Users & Profile API against this chain (must terminate despite cycle, dedup diamond, skip unrelated)
                     analyzed = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": False},
@@ -674,12 +648,10 @@ components:
                         },
                     )
                     self.assertNotIn("unrelated-svc", impacts_by_id)
-                    # Score: Base 30 + Direct 25 + Downstream 15 (3 downstream * 5 = 15) = 70
                     email_score = next(s for s in analyzed["report"]["risk"]["changes"] if s["change_id"] == email_change["change_id"])
                     self.assertEqual(email_score["score"], 70)
                     self.assertEqual(email_score["downstream_points"], 15)
 
-                    # Delete reporting-worker -> billing-worker retains analytics-svc without dangling reporting-worker ref
                     deleted = client.delete("/api/consumers/reporting-worker")
                     self.assertEqual(deleted.status_code, 200)
                     billing_after_del = next(c for c in deleted.json() if c["consumer_id"] == "billing-worker")
@@ -693,7 +665,6 @@ components:
                     self.assertNotIn("reporting-worker", [i["consumer_id"] for i in email_after_del["impacts"]])
                     self.assertIn("billing-worker", [i["consumer_id"] for i in email_after_del["impacts"]])
 
-                    # Reset registry -> restores default 5 consumers, persists to disk, does not touch history
                     reset_res = client.post("/api/consumers/reset")
                     self.assertEqual(reset_res.status_code, 200)
                     self.assertEqual(len(ConsumerRegistryStore(reg_path).list_consumers()), 5)
@@ -715,21 +686,18 @@ components:
                     presets = client.get("/api/presets").json()
                     users = next(p for p in presets if p["id"] == "users-service")
 
-                    # Record first analysis
                     first = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": True},
                     )
                     self.assertEqual(first.status_code, 200)
 
-                    # Repeated analysis run creates a second distinct record
                     second = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": users["baseline"], "proposed_spec": users["proposed"], "save_to_history": True},
                     )
                     self.assertEqual(second.status_code, 200)
 
-                    # Failed analysis does NOT write to history
                     failed = client.post(
                         "/api/analyze-specs",
                         json={"baseline_spec": "{invalid-json", "proposed_spec": users["proposed"], "save_to_history": True},
@@ -745,7 +713,6 @@ components:
                     self.assertEqual(entries[0]["gate"], "REVIEW_REQUIRED")
                     self.assertIn("snapshot", entries[0])
 
-                    # Mutate registry + run What-If simulation -> historical snapshot must stay immutable
                     client.delete("/api/consumers/mobile")
                     client.post(
                         "/api/what-if-specs",
@@ -766,17 +733,14 @@ components:
                         "confirmed_direct",
                     )
 
-                    # Missing history IDs return 404
                     self.assertEqual(client.get("/api/history/missing-id").status_code, 404)
                     self.assertEqual(client.delete("/api/history/missing-id").status_code, 404)
 
-                    # Delete one record -> persists across simulated backend restart
                     del_res = client.delete(f"/api/history/{entry_id_oldest}")
                     self.assertEqual(del_res.status_code, 200)
                     restarted = HistoryStore(hist_path).list_entries()
                     self.assertEqual([e["id"] for e in restarted], [entry_id_latest])
 
-                    # Malformed history.json surfaces structured JSON error instead of silent empty or crash
                     hist_path.write_text("{broken-json", encoding="utf-8")
                     corrupt_res = client.get("/api/history")
                     self.assertEqual(corrupt_res.status_code, 500)
@@ -812,12 +776,10 @@ components:
         }
 
         with TestClient(app) as client:
-            # 1. Empty / whitespace question validation -> HTTP 400
             blank = client.post("/api/assistant", json={"message": "   ", "context": sample_ctx})
             self.assertEqual(blank.status_code, 400)
             self.assertIn("empty", blank.json()["detail"].lower())
 
-            # 2. Missing analysis context & grounded fallback (hermetic without OpenAI creds)
             with patch.dict(os.environ, {"OPENAI_API_KEY": "", "IMPACT_AI_MODEL": ""}):
                 no_ctx = client.post(
                     "/api/assistant",
@@ -827,7 +789,6 @@ components:
                 self.assertIn("No release analysis is loaded yet", no_ctx.json()["reply"])
                 self.assertEqual(no_ctx.json()["fallback_reason"], "missing_credentials")
 
-                # 2b. Generic "Explain the risk score" uses live run context when loaded
                 live_risk = client.post(
                     "/api/assistant",
                     json={"message": "Explain the risk score", "context": sample_ctx},
@@ -836,7 +797,6 @@ components:
                 self.assertIn("65/100", live_risk.json()["reply"])
                 self.assertIn("Review Required", live_risk.json()["reply"])
 
-                # 2c. Formula-only question still explains scoring weights cleanly
                 formula_risk = client.post(
                     "/api/assistant",
                     json={"message": "What is the scoring formula?", "context": sample_ctx},
@@ -845,7 +805,6 @@ components:
                 self.assertIn("+25", formula_risk.json()["reply"])
                 self.assertIn("Block Release", formula_risk.json()["reply"])
 
-                # 3. Grounded risk breakdown, consumers & clearly separated mitigations
                 mit = client.post(
                     "/api/assistant",
                     json={
@@ -867,9 +826,7 @@ components:
             ):
                 self.assertIn(snippet, mit_reply)
 
-            # 4. OpenAI integration path (mocked) + all fallback error scenarios
             with patch.dict(os.environ, {"OPENAI_API_KEY": "sk-secret-test-key", "IMPACT_AI_MODEL": "gpt-4o-mini"}):
-                # 4a. Valid AI response (reads env model and does not echo key)
                 def ok_post(url, *, headers, json, timeout):
                     self.assertEqual(headers["Authorization"], "Bearer sk-secret-test-key")
                     self.assertEqual(json["model"], "gpt-4o-mini")
@@ -887,7 +844,6 @@ components:
                 self.assertIsNone(ai_ok.json()["fallback_reason"])
                 self.assertNotIn("sk-secret-test-key", ai_ok.text)
 
-                # 4b. Invalid API key (401) -> fallback without leaking key
                 def auth_fail(url, **kwargs):
                     return httpx.Response(401, request=httpx.Request("POST", url), json={"error": "invalid"})
 
@@ -898,7 +854,6 @@ components:
                 self.assertNotIn("sk-secret-test-key", r_401.text)
                 self.assertIn("65/100", r_401.json()["reply"])
 
-                # 4c. Rate limit (429) vs quota exhausted (429 insufficient_quota) -> fallback
                 def rate_limit(url, **kwargs):
                     return httpx.Response(429, request=httpx.Request("POST", url))
 
@@ -917,17 +872,14 @@ components:
                     r_quota = client.post("/api/assistant", json={"message": "Explain my current risk score", "context": sample_ctx})
                 self.assertEqual(r_quota.json()["fallback_reason"], "quota_exhausted")
 
-                # 4d. Timeout -> fallback
                 with patch("impact.assistant.httpx.post", side_effect=httpx.ReadTimeout("timed out")):
                     r_to = client.post("/api/assistant", json={"message": "Explain my current risk score", "context": sample_ctx})
                 self.assertEqual(r_to.json()["fallback_reason"], "timeout")
 
-                # 4e. Network failure -> fallback
                 with patch("impact.assistant.httpx.post", side_effect=httpx.ConnectError("dns fail")):
                     r_net = client.post("/api/assistant", json={"message": "Explain my current risk score", "context": sample_ctx})
                 self.assertEqual(r_net.json()["fallback_reason"], "network_error")
 
-                # 4f. Malformed AI payload -> fallback
                 def bad_payload(url, **kwargs):
                     return httpx.Response(200, request=httpx.Request("POST", url), json={"choices": [{"message": {"content": "   "}}]})
 
@@ -944,7 +896,6 @@ components:
             api_mod.history_store = HistoryStore(Path(tmpdir) / "history.json")
             try:
                 with TestClient(app) as client:
-                    # 1. Valid OpenAPI 3.0 & 3.1 in JSON and YAML
                     valid_30_json = '{"openapi":"3.0.3","info":{"title":"Sample","version":"1.0"},"paths":{"/ping":{"get":{"responses":{"200":{"description":"ok"}}}}}}'
                     valid_31_json = '{"openapi":"3.1.0","info":{"title":"Sample","version":"1.1"},"paths":{"/ping":{"get":{"responses":{"200":{"description":"ok"}}}}}}'
                     valid_30_yaml = "openapi: 3.0.3\ninfo:\n  title: Sample\n  version: '1.0'\npaths:\n  /ping:\n    get:\n      responses:\n        '200':\n          description: ok\n"
@@ -962,7 +913,6 @@ components:
                         self.assertEqual(r.status_code, 200, r.text)
                         self.assertEqual(r.json()["gate"], "SAFE_TO_SHIP")
 
-                    # 2. Invalid / unsupported / malformed / oversized specs -> 400 (never 500)
                     invalid_inputs = [
                         "",
                         '{"openapi": "3.1.0",',
@@ -988,7 +938,6 @@ components:
                             self.assertEqual(res.status_code, 400, f"Expected 400 for {bad_spec[:50]}, got {res.status_code}: {res.text}")
                             self.assertIn("detail", res.json())
 
-                    # 3. FastAPI docs, OpenAPI schema & sensitive info check
                     docs = client.get("/docs")
                     self.assertEqual(docs.status_code, 200)
                     schema_res = client.get("/openapi.json")
@@ -1006,12 +955,10 @@ components:
                     ):
                         self.assertIn(route, paths)
 
-                    # 4. Path traversal attempt cannot expose backend source files
                     traversal = client.get("/../impact/api.py")
                     self.assertNotIn("OPENAI_API_KEY", traversal.text)
                     self.assertNotIn("def analyze_specs", traversal.text)
 
-                    # 5. _load_local_env reads .env cleanly without overriding explicit env vars
                     env_file = Path(tmpdir) / ".env"
                     env_file.write_text('CUSTOM_ENV_TEST="from-file"\nEXISTING_ENV_TEST=ignored\n', encoding="utf-8")
                     with patch.dict(os.environ, {"EXISTING_ENV_TEST": "already-set"}, clear=False):
@@ -1023,7 +970,6 @@ components:
             finally:
                 api_mod.registry_store = orig_reg
                 api_mod.history_store = orig_hist
-
 
 if __name__ == "__main__":
     unittest.main()

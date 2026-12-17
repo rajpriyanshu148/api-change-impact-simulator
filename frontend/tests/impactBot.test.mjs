@@ -90,7 +90,6 @@ test("ProjectChatbot renders floating launcher and does not expose credentials",
   assert.ok(closedHtml.includes("Need help? Ask ImpactBot"));
   assert.ok(closedHtml.includes("Open ImpactBot assistant"));
 
-  // Check all fallback attribution labels exist cleanly in source
   for (const label of [
     "Deterministic Fallback Active (AI not configured)",
     "Deterministic Fallback Active (AI credentials rejected)",

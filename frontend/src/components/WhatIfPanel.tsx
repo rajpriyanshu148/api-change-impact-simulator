@@ -106,7 +106,6 @@ export function WhatIfPanel({
   const prevSigRef = useRef<string>(analysisSignature);
   const requestSeqRef = useRef(0);
 
-  // Reset selection and purge stale simulation data immediately when source analysis changes.
   useEffect(() => {
     if (prevSigRef.current !== analysisSignature) {
       prevSigRef.current = analysisSignature;
@@ -164,14 +163,13 @@ export function WhatIfPanel({
     [baselineSpec, proposedSpec, currentAnalysis]
   );
 
-  // Synchronize backend recalculation when selection or source analysis changes.
   useEffect(() => {
     if (!currentAnalysis || !baselineSpec.trim() || !proposedSpec.trim()) {
       setSimData(null);
       setLoading(false);
       return;
     }
-    // Wait one tick if signature changed so revertedIds has been reset to match valid changes.
+
     if (prevSigRef.current !== analysisSignature) {
       return;
     }
@@ -238,7 +236,7 @@ export function WhatIfPanel({
 
   return (
     <div className="space-y-6">
-      {/* Header & Controls */}
+
       <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-cyan-600 dark:text-cyan-400">
@@ -340,7 +338,6 @@ export function WhatIfPanel({
         </div>
       )}
 
-      {/* Score Delta Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="glass-panel rounded-2xl p-5 flex items-center justify-between gap-3">
           <div>
@@ -429,7 +426,6 @@ export function WhatIfPanel({
         </div>
       </div>
 
-      {/* Release Decision Outcome Banner */}
       <div className="glass-panel rounded-2xl px-5 py-3.5 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
         {comparison.simulatedGate === "SAFE_TO_SHIP" ? (
           <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -463,7 +459,6 @@ export function WhatIfPanel({
         </div>
       </div>
 
-      {/* Original vs Simulated Comparison Table */}
       <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -534,7 +529,6 @@ export function WhatIfPanel({
         </div>
       </div>
 
-      {/* Interactive Selection List + Simulated Gauge */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -634,7 +628,6 @@ export function WhatIfPanel({
         </div>
       </div>
 
-      {/* Reverted vs Remaining Changes & Consumer Impact Delta */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">

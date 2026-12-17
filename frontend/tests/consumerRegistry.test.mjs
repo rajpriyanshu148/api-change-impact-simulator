@@ -109,7 +109,6 @@ test("registry validation enforces required fields, prevents duplicates, and blo
   const utils = loadRegistryUtils();
   const existing = sampleConsumers();
 
-  // Missing required name
   const missing = utils.validateConsumerDraft(
     {
       consumerId: "billing",
@@ -124,7 +123,6 @@ test("registry validation enforces required fields, prevents duplicates, and blo
   );
   assert.ok(missing.error?.includes("required"));
 
-  // Duplicate ID on Add mode rejected
   const dup = utils.validateConsumerDraft(
     {
       consumerId: "mobile",
@@ -139,7 +137,6 @@ test("registry validation enforces required fields, prevents duplicates, and blo
   );
   assert.ok(dup.error?.includes("already registered"));
 
-  // Self-dependency rejected
   const selfDep = utils.validateConsumerDraft(
     {
       consumerId: "audit-worker",
@@ -154,7 +151,6 @@ test("registry validation enforces required fields, prevents duplicates, and blo
   );
   assert.ok(selfDep.error?.includes("cannot depend on itself"));
 
-  // Unknown upstream dependency rejected
   const badDep = utils.validateConsumerDraft(
     {
       consumerId: "audit-worker",
