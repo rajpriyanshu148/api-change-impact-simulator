@@ -11,11 +11,18 @@
 
 [![Live on Render](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://api-change-impact-simulator.onrender.com/)
 
-### [Live App on Render](https://api-change-impact-simulator.onrender.com/) · [Live Swagger Docs](https://api-change-impact-simulator.onrender.com/docs) · [Interactive Infographic](docs/infographic.html) · [Static Verification Output](API_Impact_Output.html)
+### [Live App on Render](https://api-change-impact-simulator.onrender.com/) · [Live Swagger Docs](https://api-change-impact-simulator.onrender.com/docs) · [Site & Function Walkthrough](SITE_WALKTHROUGH_AND_FUNCTIONS.md) · [Interactive Infographic](docs/infographic.html) · [Static Verification Output](API_Impact_Output.html)
 
 </div>
 
-> **Live Deployment:** Hosted via Docker + Blueprint (`render.yaml`) at **[https://api-change-impact-simulator.onrender.com](https://api-change-impact-simulator.onrender.com/)** (`GET /api/health` verified `200 OK`). Note that the Render free tier spins down after idle periods (cold start ~30–50s) and local JSON persistence (`data/consumers.json`, `data/history.json`) resets on container restarts.
+> **Live Deployment:** Hosted via Docker + Blueprint (`render.yaml`) at **[https://api-change-impact-simulator.onrender.com/](https://api-change-impact-simulator.onrender.com/)** (`GET /api/health` verified `200 OK`). Note that the Render free tier spins down after idle periods (cold start ~30–50s) and local JSON persistence (`data/consumers.json`, `data/history.json`) resets on container restarts.
+
+| Live Endpoint | URL |
+|---|---|
+| **Deployed Application (UI)** | https://api-change-impact-simulator.onrender.com/ |
+| **Interactive API Docs (Swagger UI)** | https://api-change-impact-simulator.onrender.com/docs |
+| **OpenAPI Schema JSON** | https://api-change-impact-simulator.onrender.com/openapi.json |
+| **Engine Health Check** | https://api-change-impact-simulator.onrender.com/api/health |
 
 ---
 
@@ -115,6 +122,8 @@ $env:IMPACT_AI_MODEL="gpt-4o-mini"
 | `impact/assistant.py` | ImpactBot API handler combining live analysis context, deterministic fallback, and OpenAI guardrails. |
 | `frontend/src/` | React 19 + TypeScript + Tailwind CSS v4 + Motion dashboard (`RiskGauge`, `BlastGraph`, `WhatIfPanel`, `RegistryPanel`, `HistoryAuditPanel`, `ProjectChatbot`, `ThemeBulb`, `ScoringGuideModal`). |
 | `docs/` | Interactive infographic (`docs/infographic.html`) + animated SVG banners (`docs/assets/*.svg`). |
+| `SITE_WALKTHROUGH_AND_FUNCTIONS.md` | Guided tour of every screen plus complete backend & frontend function reference. |
+| `Dockerfile` & `render.yaml` | Multi-stage Node 22 + Python 3.13 container build and Render Blueprint deployment manifest. |
 
 | Endpoint | Purpose |
 |---|---|
@@ -155,7 +164,7 @@ node --test frontend\tests\exportReport.test.mjs frontend\tests\exportConsistenc
 
 </details>
 
-- **OpenAPI Support:** Supports OpenAPI `3.0.x` and `3.1.x` JSON/YAML (`2 MB` max per file); Swagger `2.0` and OpenAPI `3.2` are unsupported.
+- **OpenAPI Support:** Supports OpenAPI `3.0.x` and `3.1.x` JSON/YAML (`2 MiB` max per file); Swagger `2.0` and OpenAPI `3.2` are unsupported.
 - **Persistence:** Uses local JSON files (`data/consumers.json` and `data/history.json`, falling back to `$TMPDIR/api_impact_data/` on read-only hosts) rather than a SQL/NoSQL database; ephemeral on stateless serverless hosts.
 - **Optional AI Verification:** OpenAI transport, ordering, and error fallbacks are verified via mocks in tests; live testing with the local key hit `HTTP 429` (`credit_balance_exhausted`), confirming deterministic fallback works end-to-end without funded credits.
 - **Security Scope:** Academic prototype with wildcard CORS (`allow_origins=["*"]`) and no authentication layer.
