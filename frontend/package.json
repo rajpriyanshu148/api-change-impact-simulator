@@ -1,5 +1,6 @@
 {
   "name": "api-impact-frontend",
+  "author": "Priyanshu Singh <rajpriyanshu148@gmail.com>",
   "private": true,
   "version": "0.2.0",
   "type": "module",
